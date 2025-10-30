@@ -1,4 +1,4 @@
-// /!\ In 2024 I have changed "ajuste" (which makes it almost like "ajuste2") to correct the following pb of the old algorithm: when advantage (winners) is high, lowest income may receive less than low-middle income and situation gets worse when degree increases (!) e.g. winners=75, non_losers=10, degree=5-6, for world_thousandile (post_transfer_inc_mean). The pb was due to redistribution being too often affine. In ajuste2 it is never affine.
+/// /!\ In 2024 I have changed "ajuste" (which makes it almost like "ajuste2") to correct the following pb of the old algorithm: when advantage (winners) is high, lowest income may receive less than low-middle income and situation gets worse when degree increases (!) e.g. winners=75, non_losers=10, degree=5-6, for world_thousandile (post_transfer_inc_mean). The pb was due to redistribution being too often affine. In ajuste2 it is never affine.
 
 $j(document).ready(function($j){	
 
@@ -19,7 +19,7 @@ $j(document).ready(function($j){
 	unit = 1;
 	
 	$j.ajax({
-		url:'../data_ext/world_disposable_inc.csv', // "https://wumarketing.eu.qualtrics.com/ControlPanel/File.php?F=F_TkO3EgHL6SYGfxJ",
+		url:'interactive_graph/world_disposable_inc.csv', // interactive_graph/world_disposable_inc.csv "https://wumarketing.eu.qualtrics.com/ControlPanel/File.php?F=F_TkO3EgHL6SYGfxJ",
 		success: function(data){
 			var graph_width = $j('#graphe').width();
 			var graph_height = $j('#graphe').height();
@@ -192,9 +192,6 @@ $j(document).ready(function($j){
 				var max_1 = (G <= R) ? winners : 1001; 
 				var min_2 = (G <= R) ? non_losers : 0;
 				var max_2 = (G <= R) ? 1001 : winners; 
-				for (i=min_1; i<max_1; i++) { futur[i] = avant[i] + degree/10 * (futur[i] - avant[i]); }
-				for (i=min_2; i<max_2; i++) { futur[i] -= (1 - Math.min(G/R, R/G)) * (futur[i] - avant[i]); }
-				for (i=min_2; i<max_2; i++) { futur[i] = avant[i] + degree/10 * (futur[i] - avant[i]); }
 				rdb = 2*(Math.min(G,R)*(degree/10)+integrale(avant, 0, winners))/winners-Na_r
 				var apres = new Array(1001);
 				var affine = 1;
@@ -204,13 +201,15 @@ $j(document).ready(function($j){
 					if ((apres[i-1]-avant[i-1]) < (apres[i]-avant[i])) { affine = 0; 
 					} // new
 				}
-				{ for (i=0;i<winners;i++) { futur[i] = apres[i]; }	}
+				for (i=min_1; i<max_1; i++) { futur[i] -= (10-degree)/10 * (futur[i] - avant[i]); }
+				for (i=min_2; i<max_2; i++) { futur[i] -= (1 - Math.min(G/R, R/G)) * (futur[i] - avant[i]); }
+				for (i=min_2; i<max_2; i++) { futur[i] -= (10-degree)/10 * (futur[i] - avant[i]); }
+				if (affine) { for (i=0;i<winners;i++) { futur[i] = apres[i]; }	}
 				var diff = new Array(winners);
 				for (i=0; i<winners; i++) { diff[i] = futur[i] - avant[i] ; }
 				var econ = integrale(diff, 0, winners-1) + economisable(futur, "d");
 				// $j('#out').html((integrale(avant,0,1000)-integrale(futur,0,1000))/integrale(avant,0,1000)+"  "+G/R+"  "+futur[0]/12);
-				$j('#out').html(Math.round(1000*(integrale(futur,0,winners)-integrale(avant,0,winners))/integrale(avant,0,1000))/10+" % GDP transferred  "+(integrale(avant,non_losers,1000)-integrale(futur,non_losers,1000))/integrale(avant,0,1000)+"  income_min: "+futur[0]+"   L:"+G+"   R:"+R+"    Na_r:"+Na_r+"    sum:"+integrale(avant,0,winners)+"   rdb:"+rdb);
-				$j('#after_0').html(Math.round(interpole(0, avant, futur)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;"));
+				$j('#out').html(Math.round(1000*(integrale(futur,0,winners)-integrale(avant,0,winners))/integrale(avant,0,1000))/10+" % world GDP transferred.  <br>"+"Minimal income: "+Math.round(futur[0]/12)+" $ per month.");
 				$j('#after_10k').html(Math.round(interpole(10000, avant, futur)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;"));
 				$j('#after_40k').html(Math.round(interpole(40000, avant, futur)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;"));
 				$j('#after_60k').html(Math.round(interpole(60000, avant, futur)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;"));
