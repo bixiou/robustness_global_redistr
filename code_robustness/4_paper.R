@@ -29,6 +29,7 @@ iv_model <- ivreg(share_solidarity_supported ~ (likely_solidarity > 0) | info_so
 # Reparations: country_comparison/radical_redistr_all_share
 decrit("group_defended") # 45%, 32%
 # Variance decomposition: all/lmg_share_solidarity_supported_few_group, all/lmg_gcs_support_few_group
+for (l in names(lmgs)) print(paste0("R² ", l, ": ", round(lmgs[[l]]@R2, 4)))
 # Universalists by country: country_comparison/group_defended_nolabel
 sapply(c("all", countries), function(c) round(wtd.mean(d(c)$universalist, d(c)$weight), 2)) # lower in JP, US
 sapply(c("all", countries), function(c) round(wtd.mean(d(c)$universalist, d(c)$weight * (d(c)$country_name %in% countries_Eu)), 5)) # 50.003% Majority in Europe
@@ -36,18 +37,27 @@ sapply(c("all", countries), function(c) round(wtd.mean(d(c)$universalist, d(c)$w
 
 
 ##### Data and design #####
+## Samples
 decrit(all$country, weight = F)
 decrit(all$date[all$country != "RU"]) # Apr 15 - Jul 3
-decrit(all$date[all$country == "RU"]) # Sep 19 - 
+decrit(all$date[all$country == "RU"]) # Sep 19 - Oct 9
+binconf(469/2, 469) - .5 # 4.5%
+binconf(1000/2, 1000) - .5 # 3.1%
+binconf(3000/2, 3000) - .5 # 1.8%
+
+## Representativeness
+# tables/All_Eu_EU_bold, tables/FR_DE_IT_bold, tables/PL_ES_GB_CH_bold, tables/JP_SA_US_bold
+# Variance decomposition: tables/all/lmg_gcs_support_few 11%, tables/all/lmg_share_solidarity_supported_few 17%
+# tables/all/lmg_gcs_support_few_wo_vote_country 5%, tables/all/lmg_share_solidarity_supported_few_wo_vote_country 6%
+for (l in c("lmg_gcs_support_few", "lmg_share_solidarity_supported_few", "lmg_gcs_support_few_wo_vote_country", "lmg_share_solidarity_supported_few_wo_vote_country")) print(paste0("R² ", l, ": ", round(lmgs[[l]]@R2, 2)))
+# Determinants: tables/determinants_paper, tables/determinants_custom_redistr
+# Vote representativeness: country_comparison/vote_representativeness, country_comparison/vote_pnr_out
+# Main results by vote: country_comparison/main_radical_redistr_pol_positive, country_comparison/main_radical_redistr_pol_share
+
+## Data quality
 sapply(c("all", countries), function(c) round(median(d(c)$duration, na.rm = T), 3))
-
-(mean_gn25 <- wtd.mean(sapply(names(my_taxes_global_nation_2023)[!is.na(my_taxes_global_nation_2023)], function(c) wtd.mean(d(c)$my_tax_global_nation > 0, d(c)$weight * (d(c)$my_tax_global_nation != 0))), adult_pop[!is.na(my_taxes_global_nation_2023)])) 
-(mean_gn23 <- wtd.mean(my_taxes_global_nation_2023, adult_pop, na.rm = T))
-mean_gn25 - mean_gn23 # .03
-(mean_bi25 <- wtd.mean(sapply(names(stostad_billionaire_tax_absolute)[!is.na(stostad_billionaire_tax_absolute)], function(c) wtd.mean(d(c)$solidarity_support_billionaire_tax_control > 0, d(c)$weight)), adult_pop[!is.na(stostad_billionaire_tax_absolute)])) 
-(mean_bi24 <- wtd.mean(stostad_billionaire_tax_absolute, adult_pop, na.rm = T)) 
-mean_bi25 - mean_bi24 # -.044
-
+decrit("survey_biased") # 69.53%
+# Feedback: all/comment_field_en, country_comparison/comment_manual_positive
 # Attrition
 mean(a$valid) # 23% allowed
 mean(a$dropout[a$valid]) # 17% drop out among allowed => stayed == valid & !dropout
@@ -56,6 +66,18 @@ mean(!a$legit[a$stayed]) # 16% excluded => final == legit & stayed
 mean(!a$attentive[a$stayed]) # 9% inattentive
 mean(a$duration[a$stayed] < 6) # 13% too fast
 mean((a$duration < 6 & !a$attentive)[a$stayed]) # 5% too fast & inattentive
+# Influence of item order: tables/order
+# Comparison other surveys: figures/all/my_tax_global_nation_comparison, figures/all/billionaire_stostad
+
+## Survey structure
+# Placebo: tables/placebo
+
+# (mean_gn25 <- wtd.mean(sapply(names(my_taxes_global_nation_2023)[!is.na(my_taxes_global_nation_2023)], function(c) wtd.mean(d(c)$my_tax_global_nation > 0, d(c)$weight * (d(c)$my_tax_global_nation != 0))), adult_pop[!is.na(my_taxes_global_nation_2023)])) 
+# (mean_gn23 <- wtd.mean(my_taxes_global_nation_2023, adult_pop, na.rm = T))
+# mean_gn25 - mean_gn23 # .03
+# (mean_bi25 <- wtd.mean(sapply(names(stostad_billionaire_tax_absolute)[!is.na(stostad_billionaire_tax_absolute)], function(c) wtd.mean(d(c)$solidarity_support_billionaire_tax_control > 0, d(c)$weight)), adult_pop[!is.na(stostad_billionaire_tax_absolute)])) 
+# (mean_bi24 <- wtd.mean(stostad_billionaire_tax_absolute, adult_pop, na.rm = T)) 
+# mean_bi25 - mean_bi24 # -.044
 
 
 ##### Open-ended fields #####

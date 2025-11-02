@@ -942,13 +942,13 @@ summary(lm(program_preferred ~ millionaire_tax_in_program + cut_aid_in_program, 
 
 ##### Placebo tests #####
 gcs_field <- lm(gcs_support > 0 ~ variant_field, data = all, weights = weight)
-gcs_split <- lm(gcs_support > 0 ~ variant_split, data = all, weights = weight)
-ics_belief <- lm(ics_support > 0 ~ variant_belief, data = all, weights = weight)
+gcs_split <- lm(gcs_support > 0 ~ variant_split, data = all, weights = weight, subset = all$country != "RU")
+ics_belief <- lm(ics_support > 0 ~ variant_belief, data = all, weights = weight, subset = all$country != "RU")
 solidarity_warm_glow <- lm(share_solidarity_supported ~ variant_warm_glow, data = all, weights = weight)
 solidarity_ics <- lm(share_solidarity_supported ~ variant_ics, data = all, weights = weight)
 wealth_ics <- lm(wealth_tax_support > 0 ~ variant_ics, data = all, weights = weight)
 # gcs_info <- lm(gcs_support > 0 ~ info_solidarity, data = all, weights = weight)
-stargazer(gcs_field, gcs_split, ics_belief, solidarity_warm_glow, solidarity_ics, wealth_ics, type = "latex", style = "default", out = "../tables/placebo.tex",
+stargazer(gcs_field, gcs_split, ics_belief, solidarity_warm_glow, solidarity_ics, wealth_ics, type = "latex", style = "default", out = "../tables/placebo.tex", 
           keep.stat = c("n", "rsq"), label = "tab:placebo", dep.var.caption = "", model.names = FALSE, no.space = TRUE, float = FALSE, #, "adj.rsq"), dep.var.caption = "Dependent variable:" ,
           dep.var.labels = c("\\makecell{Supports\\\\the Global\\\\Climate Scheme}", "\\makecell{Supports\\\\the Int'l\\\\Clim. Sch.}",
                              "\\makecell{Share of\\\\policies\\\\supported}", "\\makecell{Supports\\\\the int'l\\\\wealth tax}"),
@@ -956,19 +956,19 @@ stargazer(gcs_field, gcs_split, ics_belief, solidarity_warm_glow, solidarity_ics
                                "Warm glow variant: National CS", "Warm glow variant: Donation", "Int'l CS variant: High color", "Int'l CS variant: Low", "Int'l CS variant: Mid", "(Intercept)"),
           title = "Placebo tests of treatments on unrelated outcomes (simple OLS regressions).") 
 
-gcs_field_control <- lm(reg_formula("gcs_support > 0", c("variant_field", control_variables)), data = all, weights = weight)
-gcs_split_control <- lm(reg_formula("gcs_support > 0", c("variant_split", control_variables)), data = all, weights = weight)
-ics_belief_control <- lm(reg_formula("ics_support > 0", c("variant_belief", control_variables)), data = all, weights = weight)
-solidarity_warm_glow_control <- lm(reg_formula("share_solidarity_supported", c("variant_warm_glow", control_variables)), data = all, weights = weight)
-solidarity_ics_control <- lm(reg_formula("share_solidarity_supported", c("variant_ics", control_variables)), data = all, weights = weight)
-wealth_ics_control <- lm(reg_formula("wealth_tax_support > 0", c("variant_ics", control_variables)), data = all, weights = weight)
-stargazer(gcs_field_control, gcs_split_control, ics_belief_control, solidarity_warm_glow_control, solidarity_ics_control, wealth_ics_control, type = "latex", style = "default", out = "../tables/placebo_control.tex",
-          keep.stat = c("n", "rsq"), label = "tab:placebo_control", dep.var.caption = "", model.names = FALSE, no.space = TRUE, float = FALSE, #, "adj.rsq"), dep.var.caption = "Dependent variable:" ,
-          dep.var.labels = c("\\makecell{Supports\\\\the Global\\\\Climate Scheme}", "\\makecell{Supports\\\\the Int'l\\\\Clim. Sch.}",
-                             "\\makecell{Share of\\\\policies\\\\supported}", "\\makecell{Supports\\\\the int'l\\\\wealth tax}"), omit = control_variables,
-          covariate.labels = c("Open-ended field variant: Injustice", "Open-ended field variant: Issue", "Open-ended field variant: Wish", "Revenue split variant: Many", "GCS belief variant: U.S.",
-                               "Warm glow variant: National CS", "Warm glow variant: Donation", "Int'l CS variant: High color", "Int'l CS variant: Low", "Int'l CS variant: Mid", "(Intercept)"),
-          title = "Placebo tests of treatments on unrelated outcomes (simple OLS regressions).") 
+# gcs_field_control <- lm(reg_formula("gcs_support > 0", c("variant_field", control_variables)), data = all, weights = weight)
+# gcs_split_control <- lm(reg_formula("gcs_support > 0", c("variant_split", control_variables)), data = all, weights = weight, subset = all$country != "RU")
+# ics_belief_control <- lm(reg_formula("ics_support > 0", c("variant_belief", control_variables)), data = all, weights = weight, subset = all$country != "RU")
+# solidarity_warm_glow_control <- lm(reg_formula("share_solidarity_supported", c("variant_warm_glow", control_variables)), data = all, weights = weight)
+# solidarity_ics_control <- lm(reg_formula("share_solidarity_supported", c("variant_ics", control_variables)), data = all, weights = weight)
+# wealth_ics_control <- lm(reg_formula("wealth_tax_support > 0", c("variant_ics", control_variables)), data = all, weights = weight)
+# stargazer(gcs_field_control, gcs_split_control, ics_belief_control, solidarity_warm_glow_control, solidarity_ics_control, wealth_ics_control, type = "latex", style = "default", out = "../tables/placebo_control.tex",
+#           keep.stat = c("n", "rsq"), label = "tab:placebo_control", dep.var.caption = "", model.names = FALSE, no.space = TRUE, float = FALSE, #, "adj.rsq"), dep.var.caption = "Dependent variable:" ,
+#           dep.var.labels = c("\\makecell{Supports\\\\the Global\\\\Climate Scheme}", "\\makecell{Supports\\\\the Int'l\\\\Clim. Sch.}",
+#                              "\\makecell{Share of\\\\policies\\\\supported}", "\\makecell{Supports\\\\the int'l\\\\wealth tax}"), omit = control_variables,
+#           covariate.labels = c("Open-ended field variant: Injustice", "Open-ended field variant: Issue", "Open-ended field variant: Wish", "Revenue split variant: Many", "GCS belief variant: U.S.",
+#                                "Warm glow variant: National CS", "Warm glow variant: Donation", "Int'l CS variant: High color", "Int'l CS variant: Low", "Int'l CS variant: Mid", "(Intercept)"),
+          # title = "Placebo tests of treatments on unrelated outcomes (simple OLS regressions).") 
 
 for (v in variables_solidarity_support) { print(v); print(summary(lm(reg_formula(v, "variant_ics"), data = all, weights = weight))) }
 # Effects on: shipping, NCQG, loss & damage, Bridgetown
@@ -1069,12 +1069,14 @@ variance_decomposition(dep_var = "share_solidarity_supported", covariates = cont
 variance_decomposition(dep_var = "share_solidarity_supported", covariates = c(control_variables_lmg[-c(8,16)], "urbanity_na_as_city"), filename = "lmg_share_solidarity_supported_region")
 variance_decomposition(dep_var = "share_solidarity_supported", covariates = c(control_variables_lmg[-c(1,16,17)], "vote_original"), filename = "lmg_share_solidarity_supported_vote_exact")
 variance_decomposition(dep_var = "share_solidarity_supported", covariates = control_variables_lmg[c(1,3:9,16)], height = 370, filename = "lmg_share_solidarity_supported_few")
+variance_decomposition(dep_var = "share_solidarity_supported", covariates = control_variables_lmg[3:9], height = 370, filename = "lmg_share_solidarity_supported_few_wo_vote_country")
 variance_decomposition(dep_var = "share_solidarity_supported", covariates = c(control_variables_lmg[c(1,3:9,16)], "group_defended"), height = 370, filename = "lmg_share_solidarity_supported_few_group")
 
 variance_decomposition(dep_var = "gcs_support > 0", covariates = control_variables_lmg[-17], filename = "lmg_gcs_support_country")
 variance_decomposition(dep_var = "gcs_support > 0", covariates = c(control_variables_lmg[-c(8,16)], "urbanity_na_as_city"), filename = "lmg_gcs_support_region")
 variance_decomposition(dep_var = "gcs_support > 0", covariates = c(control_variables_lmg[-c(1,16,17)], "vote_original"), filename = "lmg_gcs_support_vote_exact")
 variance_decomposition(dep_var = "gcs_support > 0", covariates = control_variables_lmg[c(1,3:9,16)], height = 370, filename = "lmg_gcs_support_few")
+variance_decomposition(dep_var = "gcs_support > 0", covariates = control_variables_lmg[3:9], height = 370, filename = "lmg_gcs_support_few_wo_vote_country")
 variance_decomposition(dep_var = "gcs_support > 0", covariates = c(control_variables_lmg[c(1,3:9,16)], "group_defended"), height = 370, filename = "lmg_gcs_support_few_group")
 
 for (l in names(lmgs)) print(paste0("R² ", l, ": ", round(lmgs[[l]]@R2, 4)))
