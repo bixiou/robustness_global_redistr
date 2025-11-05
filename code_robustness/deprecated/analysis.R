@@ -16,8 +16,6 @@
 # TODO: Add a new sheet in features: elections. With the following columns: country; candidate (this should match the "Albanese" version in Qualtrics); 
 #         major: 1 iff the candidate obtained >5% (if you think that another threshold makes more sense for a country, tell me); leaning: 0 if Left, 1 if Center-right or Right, 2 if Far right. 
 
-# TODO: Conjoint analysis: analyze the effect of having an inconsistent program (left+right pols) on conjoint choice and subsequent questions
-# TODO: Conjoint analysis: apply method of de la Cuesta et al. to discount inconsistent programs
 export_quotas()
 
 ##### Duration #####
@@ -409,10 +407,10 @@ decrit("custom_redistr_winners", data = e, which = e$custom_redistr_satisfied) #
 decrit("custom_redistr_losers", data = e, which = e$custom_redistr_satisfied) # 150
 decrit("custom_redistr_degree", data = e, which = e$custom_redistr_satisfied) # 5
 with(e, summary(lm(custom_redistr_winners ~ variant_sliders)))
-with(e, summary(lm(custom_redistr_winners ~ variant_sliders, subset = custom_redistr_satisfied == T)))
-with(e, summary(lm(custom_redistr_losers ~ variant_sliders, subset = custom_redistr_satisfied == T)))
-with(e, summary(lm(custom_redistr_degree ~ variant_sliders, subset = custom_redistr_satisfied == T)))
-with(e, summary(lm(custom_redistr_losers ~ income_exact * country, subset = custom_redistr_satisfied == T))) 
+with(e, summary(lm(custom_redistr_winners ~ variant_sliders, subset = custom_redistr_satisfied > 0)))
+with(e, summary(lm(custom_redistr_losers ~ variant_sliders, subset = custom_redistr_satisfied > 0)))
+with(e, summary(lm(custom_redistr_degree ~ variant_sliders, subset = custom_redistr_satisfied > 0)))
+with(e, summary(lm(custom_redistr_losers ~ income_exact * country, subset = custom_redistr_satisfied > 0))) 
 # 500-150-5 => transfer: 5.8% / demogrant: 299$/month
 # 401-101-7.1 => transfer: 4.3% / demogrant: 298$/month
 # 601-201-2.1 => transfer: 4.6% / demogrant: 185$/month
@@ -473,6 +471,29 @@ decrit("custom_redistr_losers", which = all$custom_redistr_satisfied_touched) # 
 decrit("custom_redistr_degree", which = all$custom_redistr_satisfied_touched) # 4.752
 decrit("custom_redistr_untouched")
 decrit("custom_redistr_satisfied", which = all$custom_redistr_untouched)
+
+decrit("custom_redistr_winners") # 474
+decrit("custom_redistr_losers") # 17.7
+decrit("custom_redistr_degree") # 4.67
+474/464 # 1.02
+195/177 # 1.1
+4.75/4.67 # 1.02
+sapply(c("all", countries[-9]), function(c) round(wtd.median(d(c)$custom_redistr_winners, d(c)$weight * d(c)$custom_redistr_satisfied_touched, na.rm = T), 3)) # 48
+sapply(c("all", countries[-9]), function(c) round(wtd.median(d(c)$custom_redistr_losers, d(c)$weight * d(c)$custom_redistr_satisfied_touched, na.rm = T), 3)) # 18
+sapply(c("all", countries[-9]), function(c) round(wtd.median(d(c)$custom_redistr_degree, d(c)$weight * d(c)$custom_redistr_satisfied_touched, na.rm = T), 3)) # 5
+
+decrit("custom_redistr_winners", data = all, which = all$custom_redistr_satisfied > 0) # 48
+decrit("custom_redistr_winners", data = all, which = all$custom_redistr_satisfied_touched > 0) # 46
+decrit("custom_redistr_losers", data = all, which = all$custom_redistr_satisfied > 0) # 18.3
+decrit("custom_redistr_losers", data = all, which = all$custom_redistr_satisfied_touched > 0) # 19.51
+decrit("custom_redistr_transfer", data = all, which = all$custom_redistr_satisfied > 0) # 5.4
+decrit("custom_redistr_transfer", data = all, which = all$custom_redistr_satisfied_touched > 0) # 5.8
+decrit("custom_redistr_income_min", data = all, which = all$custom_redistr_satisfied > 0) # 247
+decrit("custom_redistr_income_min", data = all, which = all$custom_redistr_satisfied_touched > 0) # 249
+
+# Parameters matching average redistr:
+algo_dis_av(728, 1000 - 728, 2.2, verbose = T) # matching 5.4% transfer (min income: 344$)
+algo_dis_av(728, 1000 - 728, 1.58, verbose = T) # matching 247$ min income (transfer: 4%)
 
 
 ##### Well-being #####
