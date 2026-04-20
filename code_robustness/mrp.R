@@ -2,7 +2,7 @@
 # Must be run after 2_prepare.R (needs: all, pop_freq, adult_pop, countries, qs)
 #
 # US joint distribution: ACS 5-year PUMS weighted by PWGTP (via tidycensus).
-# Other countries: independence approximation / IPF from pop_freq marginals
+# Other countries: independence approximation from pop_freq marginals
 #                  (official statistics already aggregated in sources.xlsx).
 # MRP model: glmer (binomial) with random intercepts per predictor.
 #
@@ -57,7 +57,7 @@ pums_educ <- function(schl, agep) {
   dplyr::case_when(
     age < 25 | age >= 65 ~ "Not 25-64",
     s <= 15              ~ "Below upper secondary",
-    s <= 17              ~ "Upper secondary",
+    s <= 19              ~ "Upper secondary",   # includes HS, GED, some college/vocational (no degree)
     TRUE                 ~ "Post secondary"
   )
 }
@@ -187,10 +187,10 @@ build_us_pums_frame <- function(predictors, year = 2022, survey = "acs5") {
 }
 
 
-##### Non-US census frames: independence from pop_freq marginals #####
+##### Non-US census frames: product of marginals #####
 #
-# Joint distribution = product of 1-D marginal proportions.
-# pop_freq already contains official statistics (Eurostat, Rosstat, etc.)
+# Joint distribution = product of 1-D marginal proportions (independence assumption).
+# pop_freq contains official statistics (Eurostat, Rosstat, etc.)
 # compiled in questionnaire/sources.xlsx.
 
 build_country_census_frame <- function(ctry, predictors) {
@@ -294,7 +294,7 @@ if (is.null(census_frames$US_default)) {
 }
 census_frames$US <- census_frames$US_default
 
-# --- Other countries (IPF from pop_freq marginals) ---
+# --- Other countries (cross product from pop_freq marginals) ---
 for (ctry in setdiff(countries, "US")) {
   message("\n--- ", ctry, " ---")
   census_frames[[ctry]] <- tryCatch(
