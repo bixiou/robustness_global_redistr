@@ -20,9 +20,6 @@
   .levels button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
   .levels button:disabled { opacity: .35; cursor: default; }
   button:focus-visible { outline: 3px solid #6aa0ff; outline-offset: 2px; }
-  .half { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; }
-  .half p { margin: 0 0 8px; font-weight: 600; }
-  .half .levels { grid-template-columns: repeat(2, 1fr); max-width: 320px; }
   .result { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 16px; }
   .result h2 { font-size: 15px; margin: 0 0 8px; }
   .bar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; background: var(--line); }
@@ -48,13 +45,6 @@
 
   <div class="rows" id="rows"></div>
 
-  <div class="half" id="half" hidden>
-    <p id="half-question"></p>
-    <div class="levels" role="group" aria-labelledby="half-question">
-      <button type="button" data-half="yes" aria-pressed="false">Yes</button>
-      <button type="button" data-half="no" aria-pressed="false">No</button>
-    </div>
-  </div>
 
   <div class="result" aria-live="polite">
     <h2>Resulting split of the revenue</h2>
@@ -72,15 +62,24 @@
 
 <script>
 // Simplified allocation from priority levels. Same rules as simplify_split(variant = "b") in code_robustness/3_render.R.
-// levels: array of "most" | "second" | "little" | "none" (one per category); big: true if the top priority gets more than half.
-function simpleAllocation(levels, big) {
+// levels: array of "most" | "second" | "little" | "none" (one per category). Levels are relative: the highest level chosen
+// counts as the top priority, the next one as second, and lower ones as "a little".
+function normalizeLevels(levels) {
+  const ranks = ["most", "second", "little"];
+  const present = ranks.filter(l => levels.includes(l));
+  return levels.map(v => v === "none" ? "none" : ranks[Math.min(present.indexOf(v), 2)]);
+}
+function simpleAllocation(levels) {
+  levels = normalizeLevels(levels);
   const idx = l => levels.map((v, i) => v === l ? i : -1).filter(i => i >= 0);
   const out = levels.map(() => 0);
-  const tops = idx("most");
+  const pos = levels.map((v, i) => v === "none" ? -1 : i).filter(i => i >= 0);
+  if (pos.length === 0) return null;
+  if (pos.length === 1) { out[pos[0]] = 100; return out; }
+  if (pos.length === 2) { pos.forEach(i => out[i] = 50); return out; }
+  const tops = idx("most"), k = tops.length;
   let seconds = idx("second"), others = idx("little");
-  const k = tops.length;
-  if (k === 0) return null;
-  if (k >= 2) { // ties at the top: "second" and "little" are both "other endowed categories"
+  if (k >= 2) { // ties at the top: "second" and "a little" are both "other categories"
     others = others.concat(seconds);
     const no = others.length;
     let top, other;
@@ -91,25 +90,13 @@ function simpleAllocation(levels, big) {
     tops.forEach(i => out[i] = top); others.forEach(i => out[i] = other);
     return out;
   }
-  const t1 = tops[0];
-  if (seconds.length === 0) { seconds = others; others = []; } // the "little" ones are then the second highest
-  if (seconds.length === 0) { out[t1] = 100; return out; }
-  if (seconds.length === 1 && others.length === 0) big = true; // a single top and a single second: the top has more than half
-  if (big) { out[t1] = 70; seconds.forEach(i => out[i] = 30 / seconds.length); return out; }
+  const t1 = tops[0], s = seconds.length, o = others.length;
   out[t1] = 40;
-  const s = seconds.length, o = others.length;
   if (s === 1) { out[seconds[0]] = 30; others.forEach(i => out[i] = 30 / o); }
   else if (s === 2) { seconds.forEach(i => out[i] = [30, 25, 25][o]); others.forEach(i => out[i] = [0, 10, 5][o]); }
   else if (s === 3 && o === 1) { out[t1] = 35; seconds.forEach(i => out[i] = 20); others.forEach(i => out[i] = 5); }
   else seconds.forEach(i => out[i] = 60 / s);
   return out;
-}
-// Whether the answer to "more than half?" changes the result
-function needsHalf(levels) {
-  const n = l => levels.filter(v => v === l).length;
-  if (n("most") !== 1) return false;
-  const rest = n("second") + n("little");
-  return rest >= 2;
 }
 
 (function () {
@@ -123,7 +110,7 @@ function needsHalf(levels) {
   const LEVELS = [["most", "Top priority"], ["second", "Second"], ["little", "A little"], ["none", "Nothing"]];
   const order = CATEGORIES.map((c, i) => i).sort(() => Math.random() - 0.5); // random order, as in the survey
   const level = CATEGORIES.map(() => null);
-  let half = null, result = null, randomKey = "";
+  let result = null, randomKey = "";
   const log = { clicks: 0, start: Date.now() };
   const $ = id => document.getElementById(id);
 
@@ -136,31 +123,20 @@ function needsHalf(levels) {
     row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { level[i] = b.dataset.level; log.clicks++; update(); }));
     c.row = row; $("rows").appendChild(row);
   });
-  document.querySelectorAll("[data-half]").forEach(b => b.addEventListener("click", () => { half = b.dataset.half === "yes"; log.clicks++; update(); }));
-  $("reset").addEventListener("click", () => { level.fill(null); half = null; log.clicks++; update(); });
+  $("reset").addEventListener("click", () => { level.fill(null); log.clicks++; update(); });
 
   function update() {
-    const nMost = level.filter(v => v === "most").length;
-    // "Second" only makes sense with a single top priority
-    if (nMost >= 2) level.forEach((v, i) => { if (v === "second") level[i] = "little"; });
-    CATEGORIES.forEach((c, i) => c.row.querySelectorAll("button").forEach(b => {
-      b.setAttribute("aria-pressed", String(level[i] === b.dataset.level));
-      if (b.dataset.level === "second") b.disabled = nMost >= 2;
-    }));
-    const complete = level.every(v => v !== null) && nMost >= 1;
-    const askHalf = complete && needsHalf(level);
-    $("half").hidden = !askHalf;
-    if (askHalf) $("half-question").textContent = `Should "${CATEGORIES[level.indexOf("most")].name}" get more than half of the revenue?`;
-    document.querySelectorAll("[data-half]").forEach(b => b.setAttribute("aria-pressed", String(half !== null && half === (b.dataset.half === "yes"))));
-    const ready = complete && (!askHalf || half !== null);
+    CATEGORIES.forEach((c, i) => c.row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(level[i] === b.dataset.level))));
+    const answered = level.every(v => v !== null);
+    const ready = answered && level.some(v => v !== "none");
     // Keep the random draw (35-35-30 case) stable while the answers do not change
-    const key = level.join() + half;
-    if (ready && key !== randomKey) { result = simpleAllocation(level, askHalf ? half : false); randomKey = key; }
+    const key = level.join();
+    if (ready && key !== randomKey) { result = simpleAllocation(level); randomKey = key; }
     if (!ready) { result = null; randomKey = ""; }
-    render(ready, complete, askHalf);
+    render(ready, answered);
   }
 
-  function render(ready, complete, askHalf) {
+  function render(ready, answered) {
     const bar = $("bar"), legend = $("legend");
     bar.replaceChildren(); legend.replaceChildren();
     if (ready) order.forEach(i => {
@@ -172,8 +148,8 @@ function needsHalf(levels) {
       legend.appendChild(d);
     });
     $("hint").textContent = ready ? "" :
-      !level.every(v => v !== null) ? `Choose a level for each item (${level.filter(v => v !== null).length} of 5 done).` :
-      !complete ? "At least one item must be a top priority." : "Please answer the question above.";
+      !answered ? `Choose a level for each item (${level.filter(v => v !== null).length} of 5 done).` :
+      "At least one item must get something.";
     $("submit").disabled = !ready;
   }
 
@@ -181,7 +157,6 @@ function needsHalf(levels) {
     const r = {};
     CATEGORIES.forEach((c, i) => { r["revenue_split_level_" + c.id] = level[i]; r["revenue_split_simple_" + c.id] = result[i]; });
     order.forEach((i, k) => { r["revenue_split_order_" + CATEGORIES[i].id] = k + 1; });
-    r.revenue_split_top_majority = needsHalf(level) ? half : null;
     r.split_clicks = log.clicks; r.split_seconds = Math.round((Date.now() - log.start) / 1000);
     if (window.Qualtrics && Qualtrics.SurveyEngine) Object.entries(r).forEach(([k, v]) => Qualtrics.SurveyEngine.setEmbeddedData(k, v));
     else { $("output").hidden = false; $("output").textContent = JSON.stringify(r, null, 2); }
