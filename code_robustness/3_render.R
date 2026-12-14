@@ -564,6 +564,72 @@ barres(data = split_few_pol, file = "../figures/country_comparison/split_few_pol
 barres(data = split_few_pol_US, file = "../figures/country_comparison/split_few_pol_US", add_means = split_few_global_nb0_pol_US, name_mean = "Share allocating at least 5% to Global", save = T, export_xls = T, color = color(9)[c(1,6:9)], sort = F, miss = F, legend = labels_vars[variables_split_few], labels = levels_pol_US, width = 1200, height = 600)
 barres(data = split_few_dem, file = "../figures/country_comparison/split_few_dem", add_means = split_few_global_nb0_dem, name_mean = "Share allocating at least 5% to Global", save = T, export_xls = T, color = color(9)[c(1,6:9)], sort = F, miss = F, legend = labels_vars[variables_split_few], labels = levels.dem, width = 1200, height = 600)
 
+## Simplified split_few: each allocation is mapped to a simple profile (see simplify_split), in two variants for ties at the top.
+# New variables revenue_split_few_[category]_simple_a/_b; the original variables are unchanged.
+simplify_split <- function(x, variant = "a") {
+  # x: allocation of 100 among the 5 split_few categories. Returns the simplified allocation (sums to 100).
+  # Rule: if the top category gets > 50%, it becomes 70% and the second 30%; otherwise the top becomes 40%, the second 30%,
+  # and the remaining 30% are split equally among the other categories with > 0%.
+  # 50-50 stays 50-50 and a single category with > 0% keeps 100% (both variants).
+  # Ties at the top: variant "a" draws the top at random; variant "b" gives fixed shares:
+  #   2 tops: 35-35-10-10-10 / 40-40-10-10 / 40-40-20 (3/2/1 other categories with > 0%);
+  #   3 tops: 30-30-30-5-5 / 30-30-30-10 / 35-35-30 (2/1/0 others > 0%; the one at 30 drawn at random); 4 tops: 25% each; 5 tops: 20% each.
+  # Ties for second place (single top): variant "a" draws the second at random; variant "b" splits it among the tied seconds:
+  #   top <= 50%: 2 seconds: 40-25-25-5-5 / 40-25-25-10 / 40-30-30 (2/1/0 others > 0%); 3 seconds: 40-20-20-20-0; 4 seconds: 40-15-15-15-15;
+  #   top > 50%: 70% to the top and 30% split equally among the tied seconds.
+  if (anyNA(x)) return(rep(NA_real_, length(x)))
+  draw <- function(v) if (length(v) == 1) v else sample(v, 1)
+  out <- rep(0, length(x))
+  pos <- which(x > 0)
+  if (length(pos) == 1) { out[pos] <- 100; return(out) }
+  tops <- which(x == max(x))
+  k <- length(tops)
+  if (k == 2 && length(pos) == 2) { out[tops] <- 50; return(out) } # 50-50
+  if (variant == "b" && k >= 2) {
+    others <- setdiff(pos, tops)
+    no <- length(others)
+    if (k == 2) { top <- c(50, 40, 40, 35)[no + 1]; other <- c(0, 20, 10, 10)[no + 1] }
+    else if (k == 3 && no == 0) { out[tops] <- 35; out[draw(tops)] <- 30; return(out) }
+    else if (k == 3) { top <- c(30, 30)[no]; other <- c(10, 5)[no] }
+    else { top <- 100/k; other <- 0 }
+    out[tops] <- top
+    out[others] <- other
+    return(out)
+  }
+  t1 <- draw(tops)
+  rest <- setdiff(seq_along(x), t1)
+  seconds <- rest[x[rest] == max(x[rest])]
+  big <- x[t1] > 50
+  if (variant == "b" && k == 1 && length(seconds) >= 2) {
+    others <- setdiff(pos, c(t1, seconds))
+    out[t1] <- if (big) 70 else 40
+    if (big) out[seconds] <- 30/length(seconds)
+    else if (length(seconds) == 2) { out[seconds] <- c(30, 25, 25)[length(others) + 1]; out[others] <- c(0, 10, 5)[length(others) + 1] }
+    else out[seconds] <- 60/length(seconds) # 3 seconds: 20 each (the fifth gets 0); 4 seconds: 15 each
+    return(out)
+  }
+  t2 <- draw(seconds)
+  if (big) {
+    out[t1] <- 70
+    out[t2] <- 30
+  } else {
+    out[t1] <- 40
+    out[t2] <- 30
+    others <- setdiff(pos, c(t1, t2))
+    out[others] <- 30/length(others)
+  }
+  return(out)
+}
+set.seed(1) # ties are broken at random
+for (v in c("a", "b")) {
+  simple <- t(apply(all[, variables_split_few], 1, simplify_split, variant = v))
+  for (i in seq_along(variables_split_few)) all[[paste0(variables_split_few[i], "_simple_", v)]] <- simple[, i]
+  split_few_simple <- array(NA, dim = c(5, 12), dimnames = list(variables_split_few, (names(levels_default_list)[-11])))
+  for (c in names(levels_default_list)[-11]) for (var in variables_split_few) split_few_simple[var, c] <- with(all[all$country_name %in% levels_default_list[[c]],], wtd.mean(eval(str2expression(paste0(var, "_simple_", v))), weight))/100
+  assign(paste0("split_few_simple_", v), split_few_simple)
+  barres(data = split_few_simple, file = paste0("../figures/country_comparison/split_few_bars_simple_", v), save = T, export_xls = T, color = color(9)[c(1,6:9)], sort = F, miss = F, legend = labels_vars[variables_split_few], labels = names(levels_default_list)[-11], width = 1200, height = 550)
+}
+
 
 ## Custom redistr
 wtd.median(all$custom_redistr_transfer, weight = all$weight * all$custom_redistr_satisfied_touched, na.rm = T) # 3.9% world GDP
