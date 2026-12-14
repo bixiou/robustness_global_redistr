@@ -575,7 +575,7 @@ simplify_split <- function(x, variant = "a") {
   #   2 tops: 35-35-10-10-10 / 40-40-10-10 / 40-40-20 (3/2/1 other categories with > 0%);
   #   3 tops: 30-30-30-5-5 / 30-30-30-10 / 35-35-30 (2/1/0 others > 0%; the one at 30 drawn at random); 4 tops: 25% each; 5 tops: 20% each.
   # Ties for second place (single top): variant "a" draws the second at random; variant "b" splits it among the tied seconds:
-  #   top <= 50%: 2 seconds: 40-25-25-5-5 / 40-25-25-10 / 40-30-30 (2/1/0 others > 0%); 3 seconds: 40-20-20-20-0; 4 seconds: 40-15-15-15-15;
+  #   top <= 50%: 2 seconds: 40-25-25-5-5 / 40-25-25-10 / 40-30-30 (2/1/0 others > 0%); 3 seconds: 40-20-20-20-0 / 35-20-20-20-5 (fifth at 0 / > 0%); 4 seconds: 40-15-15-15-15;
   #   top > 50%: 70% to the top and 30% split equally among the tied seconds.
   if (anyNA(x)) return(rep(NA_real_, length(x)))
   draw <- function(v) if (length(v) == 1) v else sample(v, 1)
@@ -605,7 +605,8 @@ simplify_split <- function(x, variant = "a") {
     out[t1] <- if (big) 70 else 40
     if (big) out[seconds] <- 30/length(seconds)
     else if (length(seconds) == 2) { out[seconds] <- c(30, 25, 25)[length(others) + 1]; out[others] <- c(0, 10, 5)[length(others) + 1] }
-    else out[seconds] <- 60/length(seconds) # 3 seconds: 20 each (the fifth gets 0); 4 seconds: 15 each
+    else if (length(seconds) == 3 && length(others) == 1) { out[t1] <- 35; out[seconds] <- 20; out[others] <- 5 } # 35-20-20-20-5
+    else out[seconds] <- 60/length(seconds) # 3 seconds: 20 each (40-20-20-20-0); 4 seconds: 15 each
     return(out)
   }
   t2 <- draw(seconds)
