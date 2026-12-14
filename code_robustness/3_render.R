@@ -570,11 +570,13 @@ simplify_split <- function(x, variant = "a") {
   # x: allocation of 100 among the 5 split_few categories. Returns the simplified allocation (sums to 100).
   # Rule: if the top category gets > 50%, it becomes 70% and the second 30%; otherwise the top becomes 40%, the second 30%,
   # and the remaining 30% are split equally among the other categories with > 0%.
-  # Ties at the top: variant "a" draws the top at random (i.e. treats it as slightly larger, so 50-50 becomes 70-30);
-  # variant "b" gives fixed shares: 2 tops: 35-35-10-10-10 / 40-40-10-10 / 40-40-20 / 50-50 (3/2/1/0 other categories with > 0%);
-  # 3 tops: 30-30-30-5-5 / 30-30-30-10 (2/1 others > 0%); 4 tops: 25% each; 5 tops: 20% each.
-  # Ties for second place (in both variants): the second is drawn at random among them.
-  # A single category with > 0% keeps 100%.
+  # 50-50 stays 50-50 and a single category with > 0% keeps 100% (both variants).
+  # Ties at the top: variant "a" draws the top at random; variant "b" gives fixed shares:
+  #   2 tops: 35-35-10-10-10 / 40-40-10-10 / 40-40-20 (3/2/1 other categories with > 0%);
+  #   3 tops: 30-30-30-5-5 / 30-30-30-10 / 35-35-30 (2/1/0 others > 0%; the one at 30 drawn at random); 4 tops: 25% each; 5 tops: 20% each.
+  # Ties for second place (single top): variant "a" draws the second at random; variant "b" splits it among the tied seconds:
+  #   top <= 50%: 2 seconds: 40-25-25-5-5 / 40-25-25-10 / 40-30-30 (2/1/0 others > 0%); 3 seconds: 40-20-20-20-0; 4 seconds: 40-15-15-15-15;
+  #   top > 50%: 70% to the top and 30% split equally among the tied seconds.
   if (anyNA(x)) return(rep(NA_real_, length(x)))
   draw <- function(v) if (length(v) == 1) v else sample(v, 1)
   out <- rep(0, length(x))
@@ -582,11 +584,13 @@ simplify_split <- function(x, variant = "a") {
   if (length(pos) == 1) { out[pos] <- 100; return(out) }
   tops <- which(x == max(x))
   k <- length(tops)
+  if (k == 2 && length(pos) == 2) { out[tops] <- 50; return(out) } # 50-50
   if (variant == "b" && k >= 2) {
     others <- setdiff(pos, tops)
     no <- length(others)
     if (k == 2) { top <- c(50, 40, 40, 35)[no + 1]; other <- c(0, 20, 10, 10)[no + 1] }
-    else if (k == 3) { top <- c(100/3, 30, 30)[no + 1]; other <- c(0, 10, 5)[no + 1] }
+    else if (k == 3 && no == 0) { out[tops] <- 35; out[draw(tops)] <- 30; return(out) }
+    else if (k == 3) { top <- c(30, 30)[no]; other <- c(10, 5)[no] }
     else { top <- 100/k; other <- 0 }
     out[tops] <- top
     out[others] <- other
@@ -594,8 +598,18 @@ simplify_split <- function(x, variant = "a") {
   }
   t1 <- draw(tops)
   rest <- setdiff(seq_along(x), t1)
-  t2 <- draw(rest[x[rest] == max(x[rest])])
-  if (x[t1] > 50 || (k > 1 && x[t1] == 50)) { # with a random tie-break, 50-50 is treated as 50+e vs 50-e
+  seconds <- rest[x[rest] == max(x[rest])]
+  big <- x[t1] > 50
+  if (variant == "b" && k == 1 && length(seconds) >= 2) {
+    others <- setdiff(pos, c(t1, seconds))
+    out[t1] <- if (big) 70 else 40
+    if (big) out[seconds] <- 30/length(seconds)
+    else if (length(seconds) == 2) { out[seconds] <- c(30, 25, 25)[length(others) + 1]; out[others] <- c(0, 10, 5)[length(others) + 1] }
+    else out[seconds] <- 60/length(seconds) # 3 seconds: 20 each (the fifth gets 0); 4 seconds: 15 each
+    return(out)
+  }
+  t2 <- draw(seconds)
+  if (big) {
     out[t1] <- 70
     out[t2] <- 30
   } else {
