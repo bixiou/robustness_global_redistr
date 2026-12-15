@@ -76,7 +76,7 @@ function simpleAllocation(levels) {
   const pos = levels.map((v, i) => v === "none" ? -1 : i).filter(i => i >= 0);
   if (pos.length === 0) return null;
   if (pos.length === 1) { out[pos[0]] = 100; return out; }
-  if (pos.length === 2) { pos.forEach(i => out[i] = 50); return out; }
+  if (pos.length === 2) { pos.forEach(i => out[i] = levels[pos[0]] === levels[pos[1]] ? 50 : levels[i] === "most" ? 60 : 40); return out; }
   const tops = idx("most"), k = tops.length;
   let seconds = idx("second"), others = idx("little");
   if (k >= 2) { // ties at the top: "second" and "a little" are both "other categories"
