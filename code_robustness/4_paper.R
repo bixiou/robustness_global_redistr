@@ -404,6 +404,8 @@ reg_anchoring_degree$coefficients[2]/5 # 42%
 # Heterogeneity
 sapply(c("all", countries), function(c) round(wtd.mean(d(c)$custom_redistr_satisfied, d(c)$weight))) # 56%
 sapply(c("all", countries), function(c) round(wtd.mean(d(c)$custom_redistr_skip, d(c)$weight))) # 43%
+sapply(c("all", setdiff(countries, "RU")), function(c) round(wtd.mean(d(c)$custom_redistr_untouched, d(c)$weight, na.rm = T))) # 41% did not move any of the three sliders, among those asked (NA in Russia)
+wtd.mean(all$custom_redistr_satisfied, all$weight * (all$custom_redistr_untouched %in% 100)) # 39% of them are satisfied
 decrit("custom_redistr_satisfied", all, which = all$vote_factor == "Left") # 61%
 decrit("custom_redistr_satisfied", all, which = all$vote_factor == "Far right") # 56.51%
 decrit("custom_redistr_satisfied", all, which = all$vote_factor == "Center-right or Right") # 54%
