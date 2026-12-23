@@ -1,3 +1,5 @@
+% Journal of Public Economics submission (single anonymized review: the author is named). Form edits only relative to support_global_redistr_AEJ.tex.
+% Compile from papers/: appendix (support_global_redistr_JPubE_appendix.tex) and main text once each, bibtex both, then twice each. Merge PDFs with merge_AEJ.py.
 \documentclass[12pt,english]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{tgpagella}
@@ -67,17 +69,16 @@
 \renewcommand{\floatpagefraction}{.99}
 \newenvironment{stretchpars}{\par\setlength{\parfillskip}{0pt}}{\par}
 
-\renewcommand{\thesection}{\Roman{section}}
-\renewcommand{\thesubsection}{\Roman{section}.\Alph{subsection}}
 
 
 \title{Public Acceptance of 
 International Redistribution\\
 in High-Income Countries%
+\thanks{I received funding from the Agence Nationale de la Recherche for this research (ANR-24-CE03-7110). I am grateful to Alina Timoshkina and Gerhard Toews for helping me launch the survey in Russia. I thank researchers who kindly gave me access to their data: Félix Bajard for wealth distribution and Amory Gethin for income distribution. I am grateful to Armon Rezai and Wien Universität for helping me use Qualtrics. I thank Romain Espinosa for his attentive reading and useful feedback. I am grateful to the translators and the numerous people who graciously tested the survey, proofread the translations, and gave feedback, including Gianluca Drappo, Valeria Glebova, Anne Guillemot, Marya Kayyal, Lu Li, Lilian Leupold, Guadalupe Manzo, Rintaro Matsuda. I am grateful to Erwan Akrour, Marius Le Hénaff, and Raquel Oliveira for research assistance on the quotas and the pools of policies. I thank seminar, workshop or conference participants for useful feedback, at: the University of Brasília, Unicamp, the University of São Paulo, WZB Berlin, Paris-Saclay, the World Inequality Lab, MSE-Sorbonne, SKEMA, In-sted, the Bundesbank, FSR Climate Conference, the New Economic School, CIRED, Fürth. I serve as unpaid treasurer of the non-profit Global Redistribution Advocates, which had no role in the design, conduct, analysis, or reporting of this study.}
 }
-\author{}
+\author{Adrien Fabre\\ \small CNRS; CIRED\\ \small \href{mailto:adrien.fabre@cnrs.fr}{adrien.fabre@cnrs.fr}}
 
-\date{\vspace{-3em}}
+\date{\small \today}
 
 \begin{document}
 
@@ -121,7 +122,7 @@ The first result is that global solidarity affects respondents' preferred politi
 Second, global solidarity retains funding when it competes with domestic spending items. Asked to allocate the revenue from a global wealth tax among five spending items, respondents allocate on average 17.5\% to public services in LICs,
 and 87\% allocate a positive amount. Public services in LICs are the least prioritized item in Japan and the U.S., but the second most prioritized in Europe and Saudi Arabia.
 
-Third, I find majority acceptance\footnote{Throughout the paper, I distinguish between \textit{support} and \textit{acceptance}. I use the term \textit{support} to refer to the absolute share of \textit{Somewhat} or \textit{Strong support} on Likert scales, and \textit{acceptance} to refer to relative support ---specifically, the support share among non-\textit{Indifferent} responses.} in every country surveyed for almost all globally redistributive policies tested. Policies currently discussed in international negotiations are accepted by large majorities. Proposals such as a 2\% minimum tax on billionaires' wealth, debt relief, developed countries contributing 0.7\% of their GDP to foreign aid, or the Bridgetown Initiative (expanding sustainable investment in LICs at low interest rates) 
+Third, I find majority acceptance\footnote{Throughout the paper, I distinguish between \textit{support} and \textit{acceptance}. I use the term \textit{support} to refer to the absolute share of \textit{Somewhat} or \textit{Strong support} on Likert scales, and \textit{acceptance} to refer to relative support---specifically, the support share among non-\textit{Indifferent} responses. For \textit{Yes}/\textit{No} questions, which have no \textit{Indifferent} option, the two coincide.} in every country surveyed for almost all globally redistributive policies tested. Policies currently discussed in international negotiations are accepted by large majorities. Proposals such as a 2\% minimum tax on billionaires' wealth, debt relief, developed countries contributing 0.7\% of their GDP to foreign aid, or the Bridgetown Initiative (expanding sustainable investment in LICs at low interest rates) 
 all garner at least 70\% acceptance overall. 
 More radical proposals are also accepted, including a global tax on the top 3\% of incomes that would transfer 5\% of world income to finance poverty reduction (64\% acceptance). The main exception is the Global Climate Scheme, a global cap-and-dividend whose personal cost is made salient, which falls just short of a majority in the U.S. and Russia (49\%).
 
@@ -155,7 +156,7 @@ The coverage experiments contribute to the literature on free riding and conditi
 
 Finally, the paper speaks to the political economy of the gap between policy and preferences. Although international redistribution is accepted while it remains non-salient, a negative media campaign could shift public opinion \citep{gustafson_development_2019}. Moreover, policy outcomes can deviate from majority preferences because of issue bundling in representative democracies \citep{besley_issue_2008,lee_racism_2006}, the disproportionate influence of affluent citizens \citep{gilens_testing_2014}, politicians' misperceptions of their constituents' preferences \citep{broockman_bias_2018,pilet_politicians_2024}, or policymakers' better judgment of policy suitability \citep{maskin_politician_2004}.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:data} describes the survey. Section~\ref{sec:salience} reports the priorities elicited before the topic is revealed. Section~\ref{sec:coverage} measures the effect of country coverage. Section~\ref{sec:sincerity} tests the sincerity of acceptance using a conjoint analysis and two warm glow experiments. Section~\ref{sec:breadth} explores attitudes toward a range of policies and values, and the last section concludes with policy implications.
+The remainder of the paper is organized as follows. Section~\ref{sec:data} describes the survey. Section~\ref{sec:salience} reports the priorities elicited before the topic is revealed. Section~\ref{sec:coverage} measures the effect of country coverage. Section~\ref{sec:sincerity} tests the sincerity of acceptance using a conjoint analysis and two warm glow experiments. Section~\ref{sec:breadth} explores attitudes toward a range of policies and values. Section~\ref{sec:conclusion} concludes with policy implications.
 
 
 \section{Data and Design\label{sec:data}}
@@ -173,7 +174,7 @@ In Russia, I could not administer the same questionnaire as in the other countri
 \end{figure}
 
 \paragraph{Representativeness.}\label{par:representativeness}
-The samples are stratified using quotas to be representative of each country's adult population along the following variables (with some exceptions\footnote{In the U.S., I also use race (4 categories) as a quota variable. In Saudi Arabia, I do not use urbanicity, but I use citizenship (Saudi vs. non-Saudi). In Russia, I do not use region nor urbanicity.}): 
+The samples are stratified using quotas to be representative of each country's adult population along the following variables (with some exceptions\footnote{In the U.S., I also use race (4 categories) as a quota variable. In Saudi Arabia, I do not use urbanicity, but I use citizenship (Saudi vs. non-Saudi). In Russia, I use neither region nor urbanicity.}): 
 gender, age (5 brackets), income (4), education (3), region (2 to 5), and urbanicity (2 to 3). The samples closely match the actual population frequencies along these dimensions, except for Russia and Saudi Arabia, where individuals without a high school diploma are somewhat underrepresented, as are low-income individuals in Russia and non-Saudis in Saudi Arabia (see Tables \ref{tab:representativeness_0}-\ref{tab:representativeness_3} in Appendix \ref{app:representativeness}). All results are reweighted to be fully representative of the population along the quotas, with weights trimmed between 0.25 and 4. Results aggregated at the global or European level weight each country in proportion to its adult population size. Descriptive results on a random branch use weights that are recomputed within that subsample.
 
 Sociodemographic variables explain 10\% to 15\% of the variance in the main attitudinal outcomes, and this figure drops to 5\% after accounting for country and vote (Figure \ref{fig:lmg}). In other words, although variables such as age and education are significantly correlated with attitudes (see Tables \ref{tab:determinant}-\ref{tab:determinants_custom_redistr}), differences in average acceptance of a policy between (say) age groups rarely exceed a dozen percentage points. In contrast, my measure of universalism is a stronger predictor than any sociodemographic variable.
@@ -188,11 +189,11 @@ Additionally, the main results are robust to reweighting by vote (Appendix \ref{
 \paragraph{Data Quality.}\label{par:data_quality}
 The median survey duration is 17 minutes (13 min in Russia). 
 I followed best practices to ensure high data quality \citep{stantcheva_how_2023}. 
-The questionnaire was carefully worded in a neutral and informative way;\footnote{At the end of the survey, 70\% of the respondents find the survey politically unbiased (Figure \ref{fig:survey_biased}). The most common comment left by respondents in the feedback field is that the survey was ``interesting''; very few criticize it (Figure~\ref{fig:comment_field}).} tested on random people in public spaces to ensure correct comprehension; translated by professional translators, with figures converted into national currencies; and double-checked by native speakers.
+The questionnaire was carefully worded in a neutral and informative way;\footnote{At the end of the survey, 70\% of the respondents find the survey politically unbiased (Figure \ref{fig:survey_biased}). The most common comment left by respondents in the feedback field is that the survey was ``interesting''; very few criticize it (Figure~\ref{fig:comment_field}).} tested on people approached at random in public spaces to ensure that it was understood correctly; translated by professional translators, with figures converted into national currencies; and double-checked by native speakers.
 
 Of all respondents who
 were allowed to continue (as their quotas were not full),
-17\% dropped out (including 10\% who dropped out after the socio-demographic questions). The final sample excludes 16\% of the extended sample for suspected low quality: 9\% for failing an attention test and 13\% for completing the questionnaire in less than 6 minutes\footnote{6 minutes corresponds to 30\% of the expected median duration of 20 min. In Russia, the cutoff is 200 seconds, or 30\% of the expected median duration of 11 minutes.} (including 5\% for both reasons). 
+17\% dropped out (including 10\% who dropped out after the sociodemographic questions). The final sample excludes 16\% of the extended sample for suspected low quality: 9\% for failing an attention test and 13\% for completing the questionnaire in less than 6 minutes\footnote{6 minutes corresponds to 30\% of the expected median duration of 20 min. In Russia, the cutoff is 200 seconds, or 30\% of the expected median duration of 11 minutes.} (including 5\% for both reasons). 
 I check for differential attrition and find no correlation of treatment arms with attrition (Appendix \ref{app:attrition}). I also show that the main results replicate in the extended sample (Appendix \ref{app:extended}). 
 
 The order of response items is randomized whenever possible. 
@@ -216,14 +217,14 @@ After collecting sociodemographic characteristics, the questionnaire begins with
 
 Then follow attitudinal questions about the main policies studied: a \textit{Climate Scheme} at the national, global, or international level; an international wealth tax funding low-income countries; and ten plausible global solidarity policies. These questions include treatments that vary the international coverage of policies or test for warm glow. 
 
-The final part of the questionnaire explores attitudes towards more radical global redistribution scenarios and includes more sophisticated questions, such as an interactive task in which respondents can choose their preferred custom redistribution of global incomes by manipulating sliders. 
+The final part of the questionnaire explores attitudes toward more radical global redistribution scenarios and includes more sophisticated questions, such as an interactive task in which respondents can choose their preferred custom redistribution of global incomes by manipulating sliders. 
 
 The survey concludes with a comprehension question, synthetic questions (e.g., regarding one's moral circle), and a feedback field.
 
 
 \paragraph{Pre-registered Hypotheses and Data Availability.}
-The project was approved by an institutional review board and pre-registered in the Open Science Framework registry [identifying details withheld for anonymized review].
-The study did not deviate from the registration; the questionnaires and hypothesis tests used are those specified \textit{ex ante}. All data, code, and figures  from the paper are available at [anonymized for review].
+The project was approved by the CIRED institutional review board (IRB-CIRED-2025-2) and pre-registered before data collection in the Open Science Framework registry (\href{https://osf.io/7mzn4}{osf.io/7mzn4}).\footnote{The randomized experiments were also registered, after data collection, in the AEA RCT Registry (\href{https://www.socialscienceregistry.org/trials/17248}{AEARCTR-0017248}).}
+The study did not deviate from the registration; the questionnaires and hypothesis tests used are those specified \textit{ex ante}. All data, code, and figures from the paper are available at \href{https://github.com/bixiou/robustness_global_redistr}{github.com/\allowbreak bixiou/\allowbreak robustness\_\allowbreak global\_\allowbreak redistr}.
 
 
 \section{Salience and Prioritization of Global Solidarity\label{sec:salience}}
@@ -240,11 +241,11 @@ The three different classification methods yield consistent results but differ i
 Overall, manual classification seems to provide the most accurate results, with a number of matches generally falling between those of the other two methods. 
 For example, for the \textit{injustice} question, 1.2\% of answers match the keywords for \textit{global inequality} and ChatGPT identifies this category in 7.5\% of answers, versus 3.2\% according to my manual coding.\footnote{The keyword matching searches the regular expression \texttt{global poverty\allowbreak|global inequal\allowbreak|hunger|drinking water|starv}, ignoring case. The automatic and manual classifications are based on the category definition ``Inequality at the international
 level / Hunger or poverty in poor countries''.} 
-Indeed, the AI incorrectly classifies unspecific answers like ``poverty'' in this category,\footnote{Interestingly, out of the 47  (one-word) answers ``poverty'', (the zero-shot prompt passed to) ChatGPT-4.1 coded only 42 of them as \textit{global inequality}, illustrating the lack of consistency of this classifier.} while the keyword search misses answers like ``inequality among humans''. 
+Indeed, the AI incorrectly classifies unspecific answers like ``poverty'' in this category,\footnote{Out of the 47 (one-word) answers ``poverty'', (the zero-shot prompt passed to) ChatGPT-4.1 coded only 42 of them as \textit{global inequality}, illustrating the lack of consistency of this classifier.} while the keyword search misses answers like ``inequality among humans''. 
 Given this observation, I use the manual classification as the benchmark and the two other methods as robustness checks.
 
 While less accurate than the classifications, word clouds (Figure \ref{fig:wordcloud}) provide a simple visualization of the most common concepts in each question. By far, the most frequent \textit{concerns} or \textit{wishes} of respondents relate to their purchasing power, with concepts such as ``money'', ``inflation'', the ``cost of living'', or ``financial stability'' appearing in 31\% of these answers. Within countries, the share of people concerned with money decreases with income: it ranges from 22\% in the top income decile to 35\% in the bottom one.\footnote{At the country level, the concern for money is significantly correlated with inequality (an additional point in the Gini index is associated with 0.8~p.p. more respondents concerned with money).
-Interestingly, the concern for money is higher in richer countries, though the correlation vanishes once one controls for the Gini.} 
+The concern for money is higher in richer countries, though the correlation vanishes once one controls for the Gini.} 
 The next most frequent \textit{concerns} are health (or the healthcare system, 13\%), far-right governments (or related concepts such as ``Trump'' or ``trade tariffs'', 10\%) and war (either in general or specific conflicts, such as the Gaza War, 9\%). Most \textit{wishes} are personal, with the next most frequent (after money) relating to one's own or one's relatives' health (21\%) or peace of mind (10\%). Interestingly, almost none of the responses mention relational considerations, such as love, friendships, loneliness, intimate life, or the desire to have children (except in Saudi Arabia, where the latter was mentioned).
 Although the predominance of materialistic considerations is consistent with previous studies \citep{wlezien_salience_2005,singer_who_2011}, further research is needed to determine whether this arises from the context (an impersonal survey) or truly reflects people's primary thoughts. 
 
@@ -272,13 +273,13 @@ Although the predominance of materialistic considerations is consistent with pre
 Asked about the greatest \textit{injustice}, respondents most frequently mention ``inequality'' or ``poverty'' (19\% of answers; 28\% in Europe but only 9\% in the U.S.). It is unclear whether these respondents are thinking about inequality in their own country or at the global level, since only 11\% of them specify a geographical scope. One clue is that 2\% mention their own country versus 10\% the global level (or Global South issues such as ``clean water'' or ``starvation''). Italians, Poles, and Spaniards are the most likely to mention ``global inequality'' or ``global poverty'', while Japanese and Russian respondents are the least likely to do so. 
 The next most common answers relate to ``discrimination'' (based on gender, race, or sexual orientation, 9\%), ``violence'' or ``wrongful convictions'' (many respondents denounce the unjust sentencing of innocents, 9\%), or their country's ``welfare state'' (with people criticizing either the lack of public services or the excessive welfare given to undeserving people, 8\%). 
 
-Asking people about ``an issue important to them but neglected in the public debate'' fails to uncover unusual topics. 21\% of respondents cannot identify such an issue.
+Asking people about ``an issue that is important to [them] but is neglected in the public debate'' fails to uncover unusual topics. In fact, 21\% of respondents cannot identify such an issue.
 The most frequently mentioned concepts are ``public services'' (12\%), the ``cost of living'' (10\%), ``health'' (9\%), ``ageing'' (6\%), and the ``environment'' (6\%).\footnote{Although ``immigration'' is one of the most frequent words according to the word cloud, the issue is only mentioned in 5\% of cases.} 
 The fact that the most frequently mentioned topics are already well-publicized suggests that public debate reflects or shapes what people have in mind.
 
 Reading and coding each field not only results in an arguably more accurate classification, but also offers insight into how people think. 
 For example, most people reason from their own perspective (e.g., ``my pension is too low'', ``I want to buy a house'') and do not refer to the broader picture or to political reforms.
-To get a sense of respondents' own words, random selections of responses are displayed online at [anonymized for review].
+To get a sense of respondents' own words, random selections of responses are displayed online at \href{http://preferences-pol.fr/fields2025.html}{bit.ly/fields2025}.
 In addition to the manual classification presented in this section, I compiled a list of topics that are uniquely prevalent in each country, which I report in Appendix~\ref{subsec:slant}. 
 
 The topics mentioned vary according to sociodemographic characteristics. For example, a respondent who mentions \textit{immigration} is 3.5 times more likely to vote for the far right (correlation of .17); one who mentions \textit{old age} is twice as likely to be 65 or older (correlation of .13). Beyond these examples, the strongest effects I find are that \textit{criticizing the far right} correlates with voting for the left (.16), mentioning \textit{health} with age (.11), \textit{employment} with being unemployed (.09), \textit{animals} with extending one's moral circle to sentient beings (.09), \textit{education} with being a student (.09), \textit{the environment} with voting for the left (.08), and \textit{money} with one's income ($-$.08).
@@ -293,10 +294,10 @@ In summary, the low salience of global solidarity may explain why this topic fai
 \cite{fabre_majority_2025} find that 58\% of Americans and 71\% of Western Europeans would support a global tax on millionaires funding low-income countries (LICs), with only 26\% and 14\% opposing it, respectively. Meanwhile, around half of them would prefer to allocate half (rather than none) of the revenue from a global wealth tax to LICs.  
 It seems that the more leeway respondents are granted to allocate the revenue from such a tax, the less they would allocate to LICs. 
 The greatest leeway tested by \cite{fabre_majority_2025} let the respondents select their preferred share for LICs versus domestic healthcare and education,
-and the average preference was 33.4\% ---that is, 66.8\% of an equal split.
+and the average preference was 33.4\%---that is, 66.8\% of an equal split.
 Naturally, one expects respondents to split the revenue among all desirable spending items, so
 if LICs compete with not one but several national items, the share allocated to LICs is expected to diminish. 
-If this share is less than 67\% of an equal split, this would indicate that \cite{fabre_majority_2025} overestimated the prioritization of LICs, perhaps due to an excessive salience of LICs when only one alternative is proposed, or because the domestic alternative ---healthcare and education--- was not the most desired.
+If this share is less than 67\% of an equal split, this would indicate that \cite{fabre_majority_2025} overestimated the prioritization of LICs, perhaps due to an excessive salience of LICs when only one alternative is proposed, or because the domestic alternative---healthcare and education---was not the most desired.
 Conversely, if several items pertain to a global issue and each global item is considered individually desirable, the total ``global spending'' should rise proportionately. 
 
 To test whether the results in \cite{fabre_majority_2025} provide an accurate picture of the
@@ -328,9 +329,9 @@ In the \textit{Many} variant, five items are selected at random from a pool of f
 and education (22\%)
 are the most prioritized items, the average allocation for global items ranges from 16\%
 for ``Forestation and biodiversity projects'' to 19\%
-for ``Education and Healthcare in LICs'' (Figures \ref{fig:split}, \ref{fig:split_many}-\ref{fig:split_many_global_mean}). On average, tasks include 1.5 global items, which together receive 26.9\% of the revenue ---again, equivalent to 17.5\% per global item. Interestingly, there is no significant correlation between the number of global items and the average allocation per global item.\footnote{In Russia, the question could not be asked in the same way due to different software. Instead, respondents had to choose what share of the global tax revenue to allocate to sustainable development in low-income countries. On average, Russians allocate 12.2\% to LICs, with a median allocation of just 5\%, but only 12\% allocate nothing to LICs.}
+for ``Education and Healthcare in LICs'' (Figures \ref{fig:split}, \ref{fig:split_many}-\ref{fig:split_many_global_mean}). On average, tasks include 1.5 global items, which together receive 26.9\% of the revenue---again, equivalent to 17.5\% per global item. Interestingly, there is no significant correlation between the number of global items and the average allocation per global item.\footnote{In Russia, the question could not be asked in the same way due to different software. Instead, respondents had to choose what share of the global tax revenue to allocate to sustainable development in low-income countries. On average, Russians allocate 12.2\% to LICs, with a median allocation of just 5\%, but only 12\% allocate nothing to LICs.}
 
-Overall, the revenue allocation tasks confirm the findings from \cite{fabre_majority_2025}. Most people would favor using a substantial share of the revenue from a global wealth tax to finance sustainable development in LICs, even though global spending is somewhat less prioritized than domestic spending. 
+Overall, the revenue allocation tasks confirm the findings of \cite{fabre_majority_2025}. Most people would favor using a substantial share of the revenue from a global wealth tax to finance sustainable development in LICs, even though global spending is somewhat less prioritized than domestic spending. 
 
 
 \section{Acceptance of
@@ -363,7 +364,7 @@ The GCS is accepted by 55\% of respondents (from 49\% in the U.S. and Russia to 
 After stating their own support for the GCS, respondents are asked, with incentives, to estimate actual support for it, either in their country or in the U.S. (Figure \ref{fig:ncs_gcs_ics}).\footnote{Americans are asked about either their country or the EU. In Russia, I was not permitted to inquire about beliefs regarding a foreign country.} 
 In every country and for any variant of the question, actual support is underestimated. The median respondent underestimates the support in their own country by 16~p.p. and the support in the U.S. by 22~p.p. In Japan and in European countries, the underestimation is more severe, with most people wrongly believing that the GCS does not garner majority support in their country. Such pluralistic ignorance might explain why politicians do not dare to propose global climate justice policies. 
 
-Interestingly, support is strongly correlated with the perception of support: 51\% of respondents who support the GCS perceive it as supported by at least 50\% in their own country, compared to only 24\% of those who do not support it.\footnote{The median perception of support in one's own country is 20~p.p. higher among those who support the GCS (50\% versus 30\%). Reciprocally, support for the GCS reaches 72\% among the 39\% of respondents who believe that a majority in their country supports it, compared to 44\% among those who do not.} In other words, in addition to pluralistic ignorance, there is a false consensus effect. 
+Support is strongly correlated with the perception of support: 51\% of respondents who support the GCS perceive it as supported by at least 50\% in their own country, compared to only 24\% of those who do not support it.\footnote{The median perception of support in one's own country is 20~p.p. higher among those who support the GCS (50\% versus 30\%). Conversely, support for the GCS reaches 72\% among the 39\% of respondents who believe that a majority in their country supports it, compared to 44\% among those who do not.} In other words, in addition to pluralistic ignorance, there is a false consensus effect. 
 
 \paragraph{International Climate Scheme.}
 To test how country coverage influences the acceptance of the International Climate Scheme (ICS), respondents are randomly assigned to one of four variants. They can visualize the country coverage on a map (see examples in Figure \ref{fig:ics_maps}), where their own country is striped to denote its potential participation. Respondents are also informed of the number of countries that would participate in the assigned scenario, the list of these countries or world regions, and their share of world emissions. 
@@ -382,7 +383,7 @@ To test how country coverage influences the acceptance of the International Clim
 The \textit{Mid} scenario covers 56\% of world emissions and includes China and Global South countries. The \textit{Low} scenario replaces China with the EU and covers 33\% of emissions. The \textit{High} scenario adds various high-income countries to the \textit{Mid} scenario, including the EU, the UK, Japan, Canada, and South Korea, and covers 72\% of emissions. The last variant, \textit{High color}, combines the \textit{High} participation scenario with a colored map that displays not only the country coverage, but also the net gain or cost for each country, with China appearing as neither gaining nor losing from the policy.\footnote{In a standard cap and dividend, China should lose, as its carbon footprint exceeds the world average. However, the Global Climate Scheme departs slightly from the standard policy so that middle-income countries do not lose out \citep{fabre_global_2025}.} 
 
 \begin{figure}[h!]
-    \caption[Support for the NCS, GCS, ICS]{Percentage of support for the National, Global, and International Climate Schemes (\textit{Yes}/\textit{No} questions). \hfill (Questions~\ref{q:ncs_support}-\ref{q:ics_support}.)
+    \caption[Support for the NCS, GCS, ICS]{Percentage of support for the National, Global, and International Climate Schemes (\textit{Yes}/\textit{No} questions). \hfill (Questions~\ref{q:ncs_support}-\ref{q:ics_support}).
     }\label{fig:ics}
     \makebox[\textwidth][c]{\includegraphics[width=\textwidth]{../figures/country_comparison/variables_ncs_gcs_ics_control_by_country.pdf}} 
 \end{figure}
@@ -440,11 +441,11 @@ program $p$ faced by respondent $i$, and each variable is a dummy.
 \caption[Conjoint analysis: effect of development aid and millionaire tax]{Effect on the likelihood that a political program is preferred of containing the following policies (compared to no foreign policy in the program). No control is included, 95\% confidence intervals are shown. (See Figure \ref{fig:conjoint_vote} for effects by vote.) \hfill (Question~\ref{q:conjoint})} \label{fig:conjoint}
 \begin{subfigure}{.49\textwidth}
   \caption[]{Cut development aid}
-  \includegraphics[height=.36\textheight]{../figures/country_comparison/program_preferred_by_cut_aid_in_program.pdf}
+  \includegraphics[height=.36\textheight, max width=\linewidth]{../figures/country_comparison/program_preferred_by_cut_aid_in_program.pdf}
 \end{subfigure} 
 \begin{subfigure}{.49\textwidth}
   \caption[]{International tax on millionaires with 30\% financing health and education in low-income countries}%
-  \includegraphics[height=.36\textheight]{../figures/country_comparison/program_preferred_by_millionaire_tax_in_program.pdf}%
+  \includegraphics[height=.36\textheight, max width=\linewidth]{../figures/country_comparison/program_preferred_by_millionaire_tax_in_program.pdf}%
 \end{subfigure}
 \end{figure}
 
@@ -455,7 +456,7 @@ A simple permutation test shows that the effect of the \textit{int'l tax} is not
 suggesting that certain global redistribution proposals may be as prioritized as policies prominent in the national debate.
 
 One concern with this type of conjoint analysis is that it involves unrealistic political programs, such as programs that contain both left-wing and far-right policies, which do not reflect the choices voters actually face. \cite{de_la_cuesta_improving_2022} show that, to fully address this issue, one should weight each pair of programs by the probability that it would arise in a real election. Since this probability cannot be computed, the best practice is to bound the effects by estimating them with extreme probabilities. The results just presented are based on one extreme, the uniform distribution. To construct the other extreme, I classify each policy proposal according to its originating political party%
-\footnote{Interestingly, the most popular policies originate from left-wing parties, except in Germany and Switzerland. 
+\footnote{The most popular policies originate from left-wing parties, except in Germany and Switzerland. 
 Indeed, the average deviation from the mean effect is highest for policies originating from the \textit{Left}, and lowest for those from the \textit{Center-right or Right}. 
 } 
 and consider a program consistent if it does not contain policies from both the \textit{left} and the \textit{far right}. Then, I re-estimate the regression after dropping the 29\% of pairs with an inconsistent program, effectively assigning them a probability of zero. The effects are unchanged: +5~p.p. for the tax and $-$3~p.p. for cutting aid.\footnote{In the main specification, I consider the policies of interest consistent with any program. As an alternative, I classify them as either \textit{left} (for the tax) or \textit{far right} (for cutting aid). In that case, only 43\% of observations are retained, yet effects are still preserved (+5~p.p. for the tax and $-$4~p.p. for cutting aid).} 
@@ -476,11 +477,11 @@ Lower support for the GCS in the treated group would be evidence of warm glow, o
 \caption[Testing warm glow]{Testing warm glow (negative effects would indicate the presence of warm glow). Regressions include controls, 95\% confidence intervals are shown.}\label{fig:warm_glow}
 \begin{subfigure}{.45\textwidth}
   \caption[]{Effect of a \textit{Donation lottery} treatment on support for the Global Climate Scheme. (Questions~\ref{q:donation}-\ref{q:gcs_support})\label{fig:warm_glow_substitute}}
-  \includegraphics[height=.36\textheight]{../figures/country_comparison/gcs_support_by_variant_warm_glow.pdf}
+  \includegraphics[height=.36\textheight, max width=\linewidth]{../figures/country_comparison/gcs_support_by_variant_warm_glow.pdf}
 \end{subfigure} \quad
 \begin{subfigure}{.49\textwidth}
   \caption[]{Effect of information about ongoing global redistribution initiatives on the share of plausible global policies supported. (Questions~\ref{q:info_solidarity}-\ref{q:solidarity_support})\label{fig:warm_glow_realism}}
-  \includegraphics[height=.36\textheight]{../figures/country_comparison/share_solidarity_supported_by_info_solidarity.pdf}
+  \includegraphics[height=.36\textheight, max width=\linewidth]{../figures/country_comparison/share_solidarity_supported_by_info_solidarity.pdf}
 \end{subfigure}
 \end{figure}
 
@@ -489,7 +490,7 @@ the results show no evidence of warm glow.
 
 \paragraph{Realism Treatment.}
 
-To test the hypothesis that some people express support for global redistribution only as long as its implementation seems unlikely, I randomly assign half of respondents to receive information about ongoing negotiations on globally redistributive policies. Among other things, treated respondents are informed that the International Maritime Organization recently adopted a levy on maritime carbon emissions that should partly finance LICs; that the G20 considered introducing a global tax on billionaires; that the UN General Assembly recently agreed on the principle of expanding the UN Security Council to new members; and that the UN Secretary-General supports financial system reforms that would drive resources towards sustainable development (see Question~\ref{q:info_solidarity}). 
+To test the hypothesis that some people express support for global redistribution only as long as its implementation seems unlikely, I randomly assign half of respondents to receive information about ongoing negotiations on globally redistributive policies. Among other things, treated respondents are informed that the International Maritime Organization (IMO) recently adopted a levy on maritime carbon emissions that should partly finance LICs;\footnote{This is the wording shown to respondents. More precisely, the IMO approved the levy in April 2025 as part of its Net-Zero Framework; the vote on its formal adoption, scheduled for October 2025 (after the survey was fielded), was \href{https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-net-zero-shipping-talks-to-resume-in-2026.aspx}{adjourned by one year}.} that the G20 considered introducing a global tax on billionaires; that the UN General Assembly recently agreed on the principle of expanding the UN Security Council to new members; and that the UN Secretary-General supports financial system reforms that would drive resources toward sustainable development (see Question~\ref{q:info_solidarity}). 
 Then, respondents are asked ``how likely [it is] that international policies involving significant transfers from HICs to LICs will be introduced in the next 15 years'', right before being asked about their support for ten plausible global policies.\footnote{Section \ref{subsec:debated} reports acceptance of these policies and Appendix~\ref{subsec:plausible_policies_sources} describes the corresponding international negotiations.}  Here, warm glow would be revealed if the information treatment increased the belief that global redistribution is likely but decreased support for global policies.
 
 The treatment was designed to satisfy the exclusion restriction required for the instrumental variables (IV) strategy. The exclusion restriction states that the treatment affects support for global policies only through its impact on beliefs that global redistribution is likely. Table \ref{tab:iv} reports the corresponding regression results. Although the treatment is randomly assigned, the preferred specification includes sociodemographic variables as controls to improve accuracy ex post.\footnote{See Table~\ref{tab:iv_wo_control} for results without controls.
@@ -499,7 +500,7 @@ Informed respondents are 7~p.p. more likely to believe that global redistributio
 
 \begin{table}[!htbp] 
   \caption[Effect on support for global redistribution of believing that it is likely]{Effect on support for global redistribution of believing that it is likely.}\label{tab:iv} 
-  \makebox[\textwidth][c]{\input{../tables/IV_warm_glow_no_star.tex}}
+  \makebox[\textwidth][c]{\adjustbox{max width=\textwidth}{\input{../tables/IV_warm_glow_no_star.tex}}}
   \textit{Note: Robust standard errors (HC1) are reported in parentheses. \\
   As in Appendix~\ref{app:determinants}, control variables are: vote, gender, age, income, education, urbanity, likelihood of becoming millionaire, living with partner, employment status, foreign born, country region.}
 \end{table}
@@ -518,10 +519,10 @@ Having shown that some internationally redistributive policies are sincerely sup
 
 Figure \ref{fig:solidarity_support_share} shows the acceptance of plausible global policies (see Figure \ref{fig:solidarity_support_positive} for absolute support).
 These policies are deemed ``plausible'' because they are debated in international organizations, as detailed in Appendix~\ref{subsec:plausible_policies_sources}. Almost every policy garners majority acceptance
-in each country. The only exception is the acceptance among Japanese respondents of a globally redistributive tax on carbon emissions from aviation, at 46\%. 
+in each country. The only clear exception is a globally redistributive levy on carbon emissions from aviation, accepted by 46\% of Japanese respondents (while Swiss and American respondents are evenly divided, at 50\%). 
 This proposal, which has the most salient cost (a 30\% increase in flight prices), is the least
-supported in every country. 
-The most supported policies, with over two-thirds acceptance
+accepted in every country except Russia. 
+The most supported policies, with roughly two-thirds acceptance or more
 in every country and a majority of absolute support in the pooled sample, are the 2\% minimum tax on billionaires' wealth proposed by \cite{zucman_blueprint_2024}, the expansion of low-interest-rate sustainable investments in LICs \citep{bridgetown_initiative_bridgetown_2025}, and contributions by developed countries to the climate loss and damage fund. Figure~\ref{fig:solidarity_support_pol_share} shows that most policies garner majority support across the political spectrum in Europe and Japan, whereas Trump voters oppose more policies than they support.
 
 \begin{figure}[h!]
@@ -533,12 +534,12 @@ in every country and a majority of absolute support in the pooled sample, are th
 
 \paragraph{Ranking of Countries in Terms of Support for Global Redistribution.}\label{par:ranking}
 
-On average, respondents support 51\% of the plausible policies and oppose 21\% of them. That is, they support 30~p.p. more policies than they oppose (Figure~\ref{fig:synthetic_indicators_mean}). The countries with the highest mean difference between support and opposition are Saudi Arabia (+50~p.p.), Italy (+49) and Spain (+39). In contrast, net support is lowest in Japan (+20), Switzerland (+24), Poland, and the U.S. (+25).
+On average, respondents support 51\% of the plausible policies and oppose 21\% of them. That is, the share of policies they support exceeds the share they oppose by 30~p.p. (Figure~\ref{fig:synthetic_indicators_mean}). The countries with the highest mean difference between support and opposition are Saudi Arabia (+50~p.p.), Italy (+49) and Spain (+39). In contrast, net support is lowest in Japan (+20), Switzerland (+24), Poland, and the U.S. (+25).
 
 Other synthetic indicators of support for global redistribution show consistent country rankings. In particular, the countries previously identified as having the highest and lowest net support retain their rankings when ordered by average latent support for global redistribution (Figure~\ref{fig:synthetic_indicators_mean}). 
 To construct this latent variable, I standardize all variables of support and average them, weighted by loadings obtained from an exploratory factor analysis (see details and loading weights in Appendix~\ref{subsec:efa}). 
 
-One might wonder why the countries leading in support are the Saudi kingdom and right-wing-dominated Italy. Figures \ref{fig:main_radical_redistr_pol}-\ref{fig:synthetic_indicators_pol_mean}, which break down support by political leaning and other selected sociodemographics, shed some light on this question. In Saudi Arabia, half of the adult population consists of immigrants.
+One might wonder why the countries leading in support are Saudi Arabia and right-wing-governed Italy. Figures \ref{fig:main_radical_redistr_pol}-\ref{fig:synthetic_indicators_pol_mean}, which break down support by political leaning and other selected sociodemographics, shed some light on this question. In Saudi Arabia, half of the adult population consists of immigrants.
 However, foreign workers do not drive the results, as Saudi citizens exhibit slightly higher support than non-Saudis.\footnote{Tentative explanations may therefore lie in Saudi society. While Saudis benefit from a generous welfare state, the Islamic pillar of \textit{Zakat} (almsgiving) might further foster a culture of generosity.} 
 As for Italy, it is both the country with the lowest gap in support between left-wing and far-right voters (along with Japan, at 33~p.p.) and the country with the highest support among left-wing voters.\footnote{The former point may be linked to the Italian far-right leader's vision of an Africa--Italy partnership (trading foreign aid for cooperation against immigration), while the Italian population may also be influenced by the Vatican's messages in favor of global solidarity.} 
 
@@ -586,7 +587,7 @@ A simple question captures the acceptance of global solidarity: ``Should governm
 Two questions asked the respondents how they would react to a ``worldwide movement in favor of a global program to tackle climate change, implement taxes on millionaires and fund poverty reduction in [LICs]''. 
 
 In a multiple-choice question (censored in Russia), 29\% report they could participate in the movement by attending a demonstration (19\%), going on strike (7\%), or donating \$100 to a strike fund (10\%). Including the 52\% of respondents who ``could sign a petition and spread ideas'', 68\% are in favor of the movement (Figure \ref{fig:global_movement}). 
-Interestingly, 52\% of the 584 millionaires\footnote{In the weighted subsample of millionaires, 60\% are Americans and 26\% Europeans.} who answered the survey would be in favor of such a movement.
+Notably, 52\% of the 584 millionaires\footnote{In the weighted subsample of millionaires, 60\% are Americans and 26\% Europeans.} who answered the survey would be in favor of such a movement.
 
 When asked whether they would be more or less likely to vote for the political party they feel closest to if it were part of such a movement, 36\% of respondents state they would be more likely versus 17\% less likely (Figure \ref{fig:vote_intl_coalition}). Among the 5\% of respondents who did not vote in the last election and feel closest to a left-wing party, the share who would be more likely to vote for it rises to 46\% (versus 10\% who are less likely). 
 
@@ -596,7 +597,7 @@ In a multiple-choice question, I asked respondents which reasons for HICs to sup
 
 \paragraph{Reparations.}\label{par:reparations}
 
-In former colonial or slave States,\footnote{I did not ask this question in Japan or Russia, because these countries' historiographies do not present their past as colonial but rather  as an empire%
+In former colonial or slave states,\footnote{I did not ask this question in Japan or Russia, because these countries' historiographies do not present their past as colonial but rather as an empire%
 .} 
 I asked respondents whether they would support ``reparations for colonization and slavery to former colonies and descendants of slaves'', specifying that the reparations ``could take the form of funding education and facilitating technology transfers''. Consistent with the widespread rejection of the idea that HICs have a \textit{historical} responsibility to support LICs, only a minority of 35\% of respondents support reparations (except in Italy where 56\% do), while 42\% oppose them (Figure~\ref{fig:reparations_support}). This suggests that framing global solidarity as a decolonial struggle might be counterproductive
 for its advocates.
@@ -618,10 +619,10 @@ The present results closely replicate those of the ``Global Solidarity Report'',
 
 Asked ``Which group of people do you advocate for when you vote?'',\footnote{In Russia and Saudi Arabia, the question was asked differently. It read: ``Which group do you advocate for? For example, if you were the richest person on Earth, which group would you predominantly help with your money?''\label{fn:group_defended}} 
 45\% select a universalist answer (``Humans'' or ``Sentient beings (humans and animals)''), more than the share choosing their fellow citizens (32\%), the most common single answer. Universalists are fewer in Japan (30\%)
-but constitute a  majority in Europe (50\%) and Saudi Arabia (57\%), as shown in Figures \ref{fig:group_defended} and \ref{fig:group_defended_all}.
+but constitute a majority in Europe (50\%) and Saudi Arabia (57\%), as shown in Figures \ref{fig:group_defended} and \ref{fig:group_defended_all}.
 Among those who lean to the left, 59\% are universalists, compared to 32\% on the center-right or far-right.
 
-Following \cite{enke_universalism_2024}, I construct an alternative measure of universalism based on the vocabulary used in open-ended fields.\footnote{More specifically, I use the Moral Foundation Dictionary (MFD) 2.0 \citep{frimer_moral_2019} and define \textit{universalism} as the number of occurrences of \textit{care} or \textit{fairness} words minus the number of \textit{loyalty} or \textit{authority} words. I also test an alternative definition, based on the extended MFD \citep{hopp_extended_2021}, that uses weights rather than dummy variables to indicate a word's belonging to a moral dimension. The latter definition is even less (though still significantly) correlated with the latent support for global redistribution, at .03.} 
+Following \cite{enke_universalism_2024}, I construct an alternative measure of universalism based on the vocabulary used in open-ended fields.\footnote{More specifically, I use the Moral Foundations Dictionary (MFD) 2.0 \citep{frimer_moral_2019} and define \textit{universalism} as the number of occurrences of \textit{care} or \textit{fairness} words minus the number of \textit{loyalty} or \textit{authority} words. I also test an alternative definition, based on the extended MFD \citep{hopp_extended_2021}, that uses weights rather than dummy variables to indicate a word's belonging to a moral dimension. The latter definition is even less (though still significantly) correlated with the latent support for global redistribution, at .03.} 
 Although latent support for global redistribution is significantly correlated with this measure, the correlation is only .05, less than the correlation with manual, keyword, or AI classifications of a field as relating to inequality or poverty (at .09, .08, and .06, respectively), and much less than the correlation with the moral-circle measure of universalism (at .37). Furthermore, the correlation between the two measures of universalism is only .03. This shows that the various indicators labeled as ``universalism'' by different authors may not all capture the same dimension.
 
 \begin{figure}[h!]
@@ -632,7 +633,7 @@ Although latent support for global redistribution is significantly correlated wi
 
 \subsection{Preferred Channels for Transferring Resources to LICs}\label{subsec:transfer_how}
 
-Asked to evaluate ways of transferring resources to reduce poverty in LICs on a 4-point Likert scale, the most preferred option in every country is ``Cash transfers to parents (child allowances), to the disabled and to the elderly'', with 16\% selecting it as the \textit{Best way} overall, and 49\% as a \textit{Right way} or \textit{Best way} (Figures \ref{fig:transfer_how}, \ref{fig:transfer_how_above_one}-\ref{fig:transfer_how_negative}).\footnote{Admittedly, it would be more relevant to ask this question to the population of LICs. \cite{carson_publics_2025} survey seven Global South countries and find that 
+When respondents are asked to evaluate ways of transferring resources to reduce poverty in LICs on a 4-point scale, the most preferred option in every country is ``Cash transfers to parents (child allowances), to the disabled and to the elderly'', with 16\% selecting it as the \textit{Best way} overall, and 49\% as a \textit{Right way} or \textit{Best way} (Figures \ref{fig:transfer_how}, \ref{fig:transfer_how_above_one}-\ref{fig:transfer_how_negative}).\footnote{Admittedly, it would be more relevant to ask this question to the population of LICs. \cite{carson_publics_2025} survey seven Global South countries and find that 
 people favor using carbon tax revenues for public services rather than cash
 transfers.} ``Unconditional transfers to the national government'' is the only option seen as a \textit{Wrong way} by a majority, but this share falls from 51\% to 21\% (becoming the third most supported option out of seven) when ``transfers to the national government [are] conditioned on the use of funds for poverty reduction programs''. Interestingly, ``unconditional cash transfers to each household'' are controversial: they are the second most chosen \textit{Best way}, yet 33\% view them as a \textit{Wrong way}. Conversely, ``transfers to public development aid agencies which then finance suitable projects'' is uncontroversial, with only 16\% considering it a \textit{Wrong way}, while 37\% rate it as a \textit{Right} or \textit{Best way}.
 
@@ -648,8 +649,8 @@ transfers.} ``Unconditional transfers to the national government'' is the only o
 The last task of the questionnaire allowed respondents to manipulate the shape of the global income distribution.\footnote{Appendix \ref{subsec:country_features} details how I obtained the world distribution of PPP incomes. } The question text included the following instructions: 
 \begin{quote}``Below you will find a graph of the world distribution of after-tax income and three sliders that vary it. The current distribution is in red, and your custom one is in green. The first two sliders control the proportion of winners and the proportion of losers, among all humans. The third slider controls the degree of redistribution from the richest to the poorest. 
 If you do not want new policies to reduce global inequality, you can set the third slider to zero.''\end{quote} 
-The interactive question is available at [anonymized for review],
-an explainer video at [anonymized for review],
+The interactive question is available at \href{http://preferences-pol.fr/custom_global_redistr.html}{bit.ly/custom\_global\_redistr},
+an explainer video at \href{https://youtu.be/gSfsQwczT7w}{youtu.be/gSfsQwczT7w},
 and the algorithm translating slider positions into a redistribution is described in Appendix \ref{app:algo}. 
 Figure \ref{fig:custom_redistr_question} displays what respondents see below the instructions, including the interactive graph and a table summarizing how their custom redistribution would affect five example income levels (including their own, asked right before). To mitigate potential anchoring at the sliders' initial positions,%
 \footnote{To test for anchoring, I regress responses on the sliders' initial positions.
@@ -674,7 +675,7 @@ The limited heterogeneity in response rates across crucial sociodemographic grou
 
 
 Figure \ref{fig:custom_redistr_median} shows the median preferred redistribution among satisfied respondents, i.e., the curve obtained by setting the sliders at their median preferred values: 49\% of winners, 18\% of losers, and a degree of redistribution of 5/10, resulting in a transfer of 5.4\% of world income from rich to poor and in a minimum income of \$287 per month. 
-Interestingly, 48\% choose to lose from their custom redistribution while only 9\% choose to win; the median satisfied respondent selects parameters such that they neither win nor lose. Besides, 10\% of satisfied respondents opt for the status quo, preserving the current income distribution. 
+Notably, 48\% choose to lose from their custom redistribution while only 9\% choose to win; the median satisfied respondent selects parameters such that they neither win nor lose. Besides, 10\% of satisfied respondents opt for the status quo, preserving the current income distribution. 
 Finally, Figure \ref{fig:custom_redistr_mean} presents the average preferred redistribution among satisfied respondents, obtained by pointwise averaging custom curves. 
 The average preferred redistribution transfers 5.4\% of world income from the top 27\% to the bottom 73\% and entails a minimum income of \$247 per month.  
 As shown in Figure \ref{fig:tax_radical_redistr}, at the top of the distribution, the average preferred redistribution can be achieved with a 7\% marginal income tax rate above \$25,000 and a 16\% rate above \$40,000 per year (at Purchasing Power Parity). 
@@ -688,11 +689,11 @@ preferred redistributions on a separate sample. Excluding the 22\% to 24\% of pe
 \footnote{\cite{fabre_french_2022} also tested a redistribution obtained from median parameters and a 5\% lower aggregate income to account for adverse behavioral responses. This was accepted by 62\% of French respondents.} 
 In the context of a global redistribution, it would be interesting to test whether these results would replicate and whether a majority would accept the average or median redistribution described above. 
 
-\section{Conclusion}
+\section{Conclusion\label{sec:conclusion}}
 
 Applying the theory of optimal taxation, \cite{kopczuk_limitations_2005} show that the level of U.S. foreign aid could only be rationalized if the U.S. government placed a value 2,000 times higher on the welfare of an American than on that of a foreigner (although this ratio should be reduced by the proportion of foreign aid transfers diverted or wasted). 
-These results contradict the notion that government action accurately reflects attitudes towards global redistribution, and are consistent with a conservative bias among legislators \citep{gilens_testing_2014,broockman_bias_2018,pilet_politicians_2024}. 
-Indeed, a majority of respondents in high-income countries support a global tax on top incomes to finance poverty reduction in low-income countries. Additionally, over two-thirds of respondents accept a tax on the wealth of millionaires with 30\% of the revenue financing LICs, even if only a few countries implement it. In every country, majorities accept an International Climate Scheme that is costly to them but beneficial to the poorest globally, showing that most people value climate action and poverty reduction. 
+Set against the present findings, such a ratio contradicts the notion that government action accurately reflects attitudes toward global redistribution, and is consistent with a conservative bias among legislators \citep{gilens_testing_2014,broockman_bias_2018,pilet_politicians_2024}. 
+Indeed, a majority of respondents in high-income countries accept a global tax on top incomes to finance poverty reduction in low-income countries. Additionally, over two-thirds accept a tax on the wealth of millionaires with 30\% of the revenue financing LICs, even if only a few countries implement it. In every country, majorities accept an International Climate Scheme that is costly to them but beneficial to the poorest globally, showing that most people value climate action and poverty reduction. 
 
 The revenue allocation task sheds light on how much people value global versus domestic public goods. On average, respondents allocate 17.5\% of the revenue from a hypothetical global wealth tax to sustainable development out of the five specified categories. 
 This indicates that people are neither selfless universalists, who would allocate all the revenue from this tax to the poorest countries, nor devoid of altruism toward foreigners, as this would imply allocating nothing to global spending. 
@@ -706,7 +707,7 @@ Alternatively, it could be due to a lack of demand from constituents. Indeed, gl
 The low salience of global inequality may manifest as a lack of popular mobilization, making it a low priority for policymakers. Given the trade-off between global redistribution and their fellow citizens' purchasing power, policymakers may prioritize the latter (the primary concern of voters) to the point of ignoring universalist attitudes. 
 Status quo bias is a compounding factor: the weakness of global institutions and the primacy of national polities make international cooperation unlikely,
 which may discourage universalist thought and make it seem utopian.
-Indeed, support for global policies is partly caused by the belief that they are possible, as the information experiment shows. Therefore, a
+Indeed, support for global policies is partly caused by the belief that they are likely, as the information experiment shows. Therefore, a
 world order organized around nation-states might silence demands for
 universalist reforms and perpetuate a cycle in which the low salience of universalist concerns and status quo institutions reinforce each other. 
 
@@ -718,8 +719,24 @@ Since public attitudes do not appear to be a limiting factor, further research i
 
 \renewcommand{\url}[1]{\href{#1}{Link}}
 
-\clearpage
+\section*{Declarations}
 \singlespacing
+\noindent\textbf{Declaration of competing interest.} The author serves as unpaid treasurer of the non-profit Global Redistribution Advocates, which had no role in the design, conduct, analysis, or reporting of this study. The author has no other interest to declare.
+
+\medskip
+\noindent\textbf{Funding.} This work was supported by the Agence Nationale de la Recherche (ANR-24-CE03-7110).
+
+\medskip
+\noindent\textbf{Ethics.} The study was approved by the CIRED institutional review board (IRB-CIRED-2025-2). All respondents gave informed consent.
+
+\medskip
+\noindent\textbf{Data availability.} Data and code are available at \href{https://github.com/bixiou/robustness_global_redistr}{github.com/\allowbreak bixiou/\allowbreak robustness\_\allowbreak global\_\allowbreak redistr}.
+
+\medskip
+% TODO before submission: check that this statement lists every AI tool used for the manuscript.
+\noindent\textbf{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.} During the preparation of this work the author used Claude (Anthropic) in order to proofread the manuscript, check its internal consistency, and improve its language. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. The use of ChatGPT-4.1 to classify open-ended answers is part of the research design and is described in Section~\ref{subsec:considerations}.
+
+\clearpage
 \bibliographystyle{aea}
 \bibliography{global_tax_attitudes}
 

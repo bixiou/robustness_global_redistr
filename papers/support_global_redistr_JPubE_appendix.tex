@@ -1,4 +1,7 @@
-% Online Appendix of the JPubE submission (support_global_redistr_JPubE.tex). Anonymized. Content: app.tex, unchanged.
+% Online Appendix of the JPubE submission. Content: app.tex, unchanged (with the anonymized links restored).
+% Shared by the three JPubE versions: the wrappers for the _content and _refocused versions define \mainfile and input this file.
+\providecommand{\mainfile}{support_global_redistr_JPubE}
+\newcommand{\anon}[1]{#1} % not anonymized
 
 \documentclass[12pt,english]{article}
 \usepackage[utf8]{inputenc}
@@ -15,7 +18,7 @@
 \usepackage[hyperfootnotes=false]{hyperref}
 \hypersetup{colorlinks=true, urlcolor=purple, linkcolor=blue, citecolor=violet}
 % Main .aux in the current directory, else in build/
-\IfFileExists{support_global_redistr_JPubE.aux}{\externaldocument{support_global_redistr_JPubE}}{\IfFileExists{build/support_global_redistr_JPubE.aux}{\externaldocument{build/support_global_redistr_JPubE}}{\externaldocument{support_global_redistr_JPubE}}}
+\IfFileExists{\mainfile.aux}{\externaldocument{\mainfile}}{\IfFileExists{build/\mainfile.aux}{\externaldocument{build/\mainfile}}{\externaldocument{\mainfile}}}
 % Prefix the appendix's link targets with "app-", so they don't clash with the main text's in the concatenated PDF
 \makeatletter
 \def\Hy@AppPrefixHref{%
@@ -72,6 +75,7 @@
 \appendix
 \onehalfspacing
 \input{app}
+\ifdefined\extraappendix\input{\extraappendix}\fi % sections moved from the main text, in the _refocused version only
 
 \clearpage
 \singlespacing
