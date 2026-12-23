@@ -11,8 +11,7 @@
 \usepackage{fullpage} % page layout as in support_global_redistr.tex, for which appendix figures are sized
 \usepackage{hwemoji}
 \usepackage[round,sort&compress]{natbib}
-\setcitestyle{aysep={}}
-\usepackage{url}
+\usepackage{xurl}
 \usepackage{xcolor}
 \usepackage{xr} % cross-references to the main text (plain xr: links stay internal, so they work once the two PDFs are concatenated)
 \usepackage[hyperfootnotes=false]{hyperref}
@@ -79,8 +78,7 @@
 
 \clearpage
 \singlespacing
-\renewcommand{\url}[1]{\href{#1}{Link}}
-\bibliographystyle{aea}
+\bibliographystyle{elsarticle-harv-doi}
 \bibliography{global_tax_attitudes}
 
 \clearpage
