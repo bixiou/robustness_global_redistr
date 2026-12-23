@@ -278,6 +278,12 @@ summary(iv_model <- ivreg(reg_formula("share_solidarity_supported", c("(likely_s
 (effF <- eff_F(data = e, Y = "share_solidarity_supported", D = "I(likely_solidarity > 0)", Z = "info_solidarity", controls = control_variables[-11], weights = "weight")) # 67
 summary(ols_model <- lm(reg_formula("share_solidarity_supported", c("(likely_solidarity > 0)", control_variables[-11])), data = e, weights = weight)) # 14.53***
 summary(direct_effect <- lm(reg_formula("share_solidarity_supported", c("info_solidarity", control_variables[-11])), data = e, weights = weight)) 
+for (unmentioned in c(T, F)) { # Exploratory: effect on the 2 policies not mentioned in the information (0.2pp, SE 0.8) vs. the 8 mentioned ones (1.3pp, SE 0.7)
+  vars_info <- variables_solidarity_support[grepl("debt_relief|aviation_levy", variables_solidarity_support) == unmentioned]
+  e$share_supported_info <- rowMeans(sapply(vars_info, function(v) as.numeric(e[[v]]) > 0), na.rm = T)
+  effect_info <- lm(reg_formula("share_supported_info", c("info_solidarity", control_variables[-11])), data = e, weights = weight)
+  print(c("policies" = length(vars_info), "effect" = unname(coef(effect_info)[2]), "se" = unname(sqrt(diag(vcovHC(effect_info, type = "HC1")))[2])))
+}
 stargazer(first_stage_wo_control, first_stage, iv_model, ols_model, direct_effect, 
           se = lapply(c("first_stage_wo_control", "first_stage", "iv_model", "ols_model", "direct_effect"), function(m) sqrt(diag(vcovHC(eval(str2expression(m)), type = "HC1")))),
           column.labels = c("IV 1st Stage", "IV 1st Stage", "IV 2nd Stage", "OLS", "Direct Effect"), model.names = FALSE, no.space = TRUE,
