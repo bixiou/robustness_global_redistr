@@ -1,0 +1,160 @@
+% Sections moved from the main text to the Online Appendix in the refocused JPubE version. Text unchanged unless noted in the commit.
+\clearpage
+\section{Additional Results}\label{app:additional}
+
+\subsection{Classification of Open-ended Answers}\label{subsec:classification}
+
+This section complements Section~\ref{subsec:considerations}.
+
+To analyze the answers, I automatically translated each answer into English.\footnote{I used \href{https://www.onlinedoctranslator.com/en/translationform}{onlinedoctranslator.com}, which is powered by \textit{Google Translate}.} 
+Then, I used AI and my own reading of a few hundred answers to identify the most common concepts, from which I selected 27 categories. Next, I classified each answer into one or more of these categories, both manually (Figures \ref{fig:field_manual}-\ref{fig:injustice_field}) and automatically using AI (Figure \ref{fig:field_gpt}). Finally, I manually defined a list of 47 (disjunctions of) keywords and used it to automatically classify all responses.\footnote{The list of keywords is provided in Appendix \ref{subsec:keywords}.} Figure \ref{fig:field_keyword} reports the 24 most common keyword matches. 
+
+The three different classification methods yield consistent results but differ in accuracy. While the keyword classification allows for an exact and reproducible search, the AI search is not limited to specific words and captures more matching responses.
+Overall, manual classification seems to provide the most accurate results, with a number of matches generally falling between those of the other two methods. 
+For example, for the \textit{injustice} question, 1.2\% of answers match the keywords for \textit{global inequality} and ChatGPT identifies this category in 7.5\% of answers, versus 3.2\% according to my manual coding.\footnote{The keyword matching searches the regular expression \texttt{global poverty\allowbreak|global inequal\allowbreak|hunger|drinking water|starv}, ignoring case. The automatic and manual classifications are based on the category definition ``Inequality at the international
+level / Hunger or poverty in poor countries''.} 
+Indeed, the AI incorrectly classifies unspecific answers like ``poverty'' in this category,\footnote{Out of the 47 (one-word) answers ``poverty'', (the zero-shot prompt passed to) ChatGPT-4.1 coded only 42 of them as \textit{global inequality}, illustrating the lack of consistency of this classifier.} while the keyword search misses answers like ``inequality among humans''. 
+Given this observation, I use the manual classification as the benchmark and the two other methods as robustness checks.
+
+Reading and coding each field not only results in an arguably more accurate classification, but also offers insight into how people think. 
+For example, most people reason from their own perspective (e.g., ``my pension is too low'', ``I want to buy a house'') and do not refer to the broader picture or to political reforms.
+To get a sense of respondents' own words, random selections of responses are displayed online at \href{http://preferences-pol.fr/fields2025.html}{bit.ly/fields2025}.
+In addition to the manual classification presented in this section, I compiled a list of topics that are uniquely prevalent in each country, which I report in Appendix~\ref{subsec:slant}. 
+
+The topics mentioned vary according to sociodemographic characteristics. For example, a respondent who mentions \textit{immigration} is 3.5 times more likely to vote for the far right (correlation of .17); one who mentions \textit{old age} is twice as likely to be 65 or older (correlation of .13). Beyond these examples, the strongest effects I find are that \textit{criticizing the far right} correlates with voting for the left (.16), mentioning \textit{health} with age (.11), \textit{employment} with being unemployed (.09), \textit{animals} with extending one's moral circle to sentient beings (.09), \textit{education} with being a student (.09), \textit{the environment} with voting for the left (.08), and \textit{money} with one's income ($-$.08).
+
+\subsection{Ranking of Countries in Terms of Support for Global Redistribution}\label{par:ranking}
+
+On average, respondents support 51\% of the plausible policies and oppose 21\% of them. That is, the share of policies they support exceeds the share they oppose by 30~p.p. (Figure~\ref{fig:synthetic_indicators_mean}). The countries with the highest mean difference between support and opposition are Saudi Arabia (+50~p.p.), Italy (+49) and Spain (+39). In contrast, net support is lowest in Japan (+20), Switzerland (+24), Poland, and the U.S. (+25).
+
+Other synthetic indicators of support for global redistribution show consistent country rankings. In particular, the countries previously identified as having the highest and lowest net support retain their rankings when ordered by average latent support for global redistribution (Figure~\ref{fig:synthetic_indicators_mean}). 
+To construct this latent variable, I standardize all variables of support and average them, weighted by loadings obtained from an exploratory factor analysis (see details and loading weights in Appendix~\ref{subsec:efa}). 
+
+One might wonder why the countries leading in support are Saudi Arabia and right-wing-governed Italy. Figures \ref{fig:main_radical_redistr_pol}-\ref{fig:synthetic_indicators_pol_mean}, which break down support by political leaning and other selected sociodemographics, shed some light on this question. In Saudi Arabia, half of the adult population consists of immigrants.
+However, foreign workers do not drive the results, as Saudi citizens exhibit slightly higher support than non-Saudis.\footnote{Tentative explanations may therefore lie in Saudi society. While Saudis benefit from a generous welfare state, the Islamic pillar of \textit{Zakat} (almsgiving) might further foster a culture of generosity.} 
+As for Italy, it is both the country with the lowest gap in support between left-wing and far-right voters (along with Japan, at 33~p.p.) and the country with the highest support among left-wing voters.\footnote{The former point may be linked to the Italian far-right leader's vision of an Africa--Italy partnership (trading foreign aid for cooperation against immigration), while the Italian population may also be influenced by the Vatican's messages in favor of global solidarity.}
+
+\subsection{Climate Finance Goal}\label{par:ncqg}
+
+Climate finance refers to the financing of climate action in developing countries by developed countries. In 2024, countries agreed on a ``New Collective Quantified Goal'' (NCQG) of climate finance set at \$300~billion per year by 2035, which is triple the previous goal. However, while developing countries such as India called for \$600~billion in grants (or grant-equivalent funding), the NCQG does not specify the share of finance that should be provided as grants. Currently, climate finance includes only \$26~billion in grants, the remainder being loans \citep{oecd_climate_2024}. 
+
+I test the preferred amount for the NCQG in grant-equivalent terms, using two random variants. Both variants inform respondents of the current situation and the agreed goal, expressing amounts in both absolute terms and as a proportion of developed countries' GDP. The \textit{Short} variant uses qualitative, textual responses and features a middle category of \$100~billion (namely, ``Meet the newly agreed goal by tripling grants and loans (\$100 billion in grants, or 0.15\% of GDP).''). The \textit{Full} variant provides more detailed explanations in the question text and then uses numerical answers, with a midpoint of \$300~billion. 
+
+In both variants, the median preferred NCQG is \$100~billion in grants, with 19\% of respondents choosing an amount of \$600~billion or larger (Figures~\ref{fig:ncqg}-\ref{fig:ncqg_full}). 
+
+The fact that differently framed variants yield consistent results suggests that, despite its length, the question was well understood. 
+That the median preferred amount is in line with the internationally agreed NCQG can be interpreted in two ways: either HIC diplomats defend the level of generosity that reflects their compatriots' median preferences, or respondents' attitudes are anchored in existing agreements (or in their government's stance). The results presented in Section~\ref{subsec:radical} are more consistent with the latter interpretation, as they reveal majority acceptance of much larger international transfers.
+
+\subsection{Political Action and Broad Values}\label{subsec:broad_attitudes}
+
+This section details the results summarized in Section~\ref{subsec:radical} (see Figure~\ref{fig:radical_redistr_share}).
+
+\paragraph{Sustainable Future versus Status Quo.}\label{par:sustainable_future}
+
+Respondents were asked which scenario they would prefer for the next twenty years: a sustainable future or the status quo (note that scenarios were not labeled that way in the questionnaire, but were instead randomly named \textit{A} or \textit{B}). In the sustainable scenario, most countries cooperate to tax millionaires and meet the +2\textdegree{}C target, through the electrification of cars and the doubling of prices for heating fuel or gas, air travel, and beef. Although overall purchasing power is preserved (through a reduction in sales tax), people change their habits (e.g., flying and eating meat are cut by half). In the status quo, no policy is implemented, people maintain their lifestyles, and global warming reaches +3\textdegree{}C by 2100, causing more severe disasters.
+
+Overall, 68\% of respondents prefer the sustainable future over the status quo.
+
+\paragraph{Global Convergence.}\label{par:convergence}
+
+A simple question captures the acceptance of global solidarity: ``Should governments actively cooperate to have all countries converge in terms of GDP per capita by the end of the century?'' Overall, 61\% answer \textit{Yes} and 26\% \textit{No}, with the lowest relative agreement (i.e., excluding people not responding%
+) in the U.S., at 56\%.
+
+\paragraph{Willingness to Act.}\label{par:willingness_act}
+
+Two questions asked the respondents how they would react to a ``worldwide movement in favor of a global program to tackle climate change, implement taxes on millionaires and fund poverty reduction in [LICs]''. 
+
+In a multiple-choice question (censored in Russia), 29\% report they could participate in the movement by attending a demonstration (19\%), going on strike (7\%), or donating \$100 to a strike fund (10\%). Including the 52\% of respondents who ``could sign a petition and spread ideas'', 68\% are in favor of the movement (Figure \ref{fig:global_movement}). 
+Notably, 52\% of the 584 millionaires\footnote{In the weighted subsample of millionaires, 60\% are Americans and 26\% Europeans.} who answered the survey would be in favor of such a movement.
+
+When asked whether they would be more or less likely to vote for the political party they feel closest to if it were part of such a movement, 36\% of respondents state they would be more likely versus 17\% less likely (Figure \ref{fig:vote_intl_coalition}). Among the 5\% of respondents who did not vote in the last election and feel closest to a left-wing party, the share who would be more likely to vote for it rises to 46\% (versus 10\% who are less likely). 
+
+\paragraph{Reasons for Helping LICs.}\label{par:why_help_lic}
+
+In a multiple-choice question, I asked respondents which reasons for HICs to support LICs they agree with, among arguments involving \textit{duty}, \textit{long-term interest}, or \textit{historical responsibility}. At 54\%, the reason most frequently chosen in every country (except France) is \textit{duty}, specifically ``Helping countries in need is the right thing to do'' (Figure \ref{fig:why_hic_help_lic}). Additionally, 38\% select \textit{interest}, and 25\% \textit{responsibility}, with only 16\% disagreeing with every reason.
+
+\paragraph{Reparations.}\label{par:reparations}
+
+In former colonial or slave states,\footnote{I did not ask this question in Japan or Russia, because these countries' historiographies do not present their past as colonial but rather as an empire%
+.} 
+I asked respondents whether they would support ``reparations for colonization and slavery to former colonies and descendants of slaves'', specifying that the reparations ``could take the form of funding education and facilitating technology transfers''. Consistent with the widespread rejection of the idea that HICs have a \textit{historical} responsibility to support LICs, only a minority of 35\% of respondents support reparations (except in Italy where 56\% do), while 42\% oppose them (Figure~\ref{fig:reparations_support}). This suggests that framing global solidarity as a decolonial struggle might be counterproductive
+for its advocates.
+
+\paragraph{Agreement That Own Taxes Should Solve Global Problems.}\label{par:my_tax}
+
+Overall, 41\% agree and 28\% disagree that ``[their] taxes should go towards solving global problems''. With 60\% relative agreement, there is a relative majority in favor of one's own taxes financing global solidarity, though a lower one than for specific proposals that would make the richest contribute.\footnote{This confirms that the willingness to pay for global solidarity, even through taxes, does not equate to acceptance of global redistribution proposals.%
+} 
+The present results closely replicate those of the ``Global Solidarity Report'', which first asked this question \citep{global_nation_global_2023}.
+
+\paragraph{Moral Circle.}\label{par:group_defended}
+
+Asked ``Which group of people do you advocate for when you vote?'',\footnote{In Russia and Saudi Arabia, the question was asked differently. It read: ``Which group do you advocate for? For example, if you were the richest person on Earth, which group would you predominantly help with your money?''\label{fn:group_defended}} 
+45\% select a universalist answer (``Humans'' or ``Sentient beings (humans and animals)''), more than the share choosing their fellow citizens (32\%), the most common single answer. Universalists are fewer in Japan (30\%)
+but constitute a majority in Europe (50\%) and Saudi Arabia (57\%), as shown in Figures \ref{fig:group_defended} and \ref{fig:group_defended_all}.
+Among those who lean to the left, 59\% are universalists, compared to 32\% on the center-right or far-right.
+
+Following \cite{enke_universalism_2024}, I construct an alternative measure of universalism based on the vocabulary used in open-ended fields.\footnote{More specifically, I use the Moral Foundations Dictionary (MFD) 2.0 \citep{frimer_moral_2019} and define \textit{universalism} as the number of occurrences of \textit{care} or \textit{fairness} words minus the number of \textit{loyalty} or \textit{authority} words. I also test an alternative definition, based on the extended MFD \citep{hopp_extended_2021}, that uses weights rather than dummy variables to indicate a word's belonging to a moral dimension. The latter definition is even less (though still significantly) correlated with the latent support for global redistribution, at .03.} 
+Although latent support for global redistribution is significantly correlated with this measure, the correlation is only .05, less than the correlation with manual, keyword, or AI classifications of a field as relating to inequality or poverty (at .09, .08, and .06, respectively), and much less than the correlation with the moral-circle measure of universalism (at .37). Furthermore, the correlation between the two measures of universalism is only .03. This shows that the various indicators labeled as ``universalism'' by different authors may not all capture the same dimension.
+
+\begin{figure}[h!]
+    \caption[Moral circle]{``Which group of people do you advocate for when you vote?''\footref{fn:group_defended} (Question~\ref{q:group_defended}).
+    }\label{fig:group_defended}
+    \makebox[\textwidth][c]{\includegraphics[width=.9\textwidth]{../figures/all/group_defended_nolabel.pdf}} 
+\end{figure}
+
+\subsection{Preferred Channels for Transferring Resources to LICs}\label{subsec:transfer_how}
+
+When respondents are asked to evaluate ways of transferring resources to reduce poverty in LICs on a 4-point scale, the most preferred option in every country is ``Cash transfers to parents (child allowances), to the disabled and to the elderly'', with 16\% selecting it as the \textit{Best way} overall, and 49\% as a \textit{Right way} or \textit{Best way} (Figures \ref{fig:transfer_how}, \ref{fig:transfer_how_above_one}-\ref{fig:transfer_how_negative}).\footnote{Admittedly, it would be more relevant to ask this question to the population of LICs. \cite{carson_publics_2025} survey seven Global South countries and find that 
+people favor using carbon tax revenues for public services rather than cash
+transfers.} ``Unconditional transfers to the national government'' is the only option seen as a \textit{Wrong way} by a majority, but this share falls from 51\% to 21\% (becoming the third most supported option out of seven) when ``transfers to the national government [are] conditioned on the use of funds for poverty reduction programs''. Interestingly, ``unconditional cash transfers to each household'' are controversial: they are the second most chosen \textit{Best way}, yet 33\% view them as a \textit{Wrong way}. Conversely, ``transfers to public development aid agencies which then finance suitable projects'' is uncontroversial, with only 16\% considering it a \textit{Wrong way}, while 37\% rate it as a \textit{Right} or \textit{Best way}.
+
+\begin{figure}[h!]
+    \caption[\textit{Right} or \textit{Best way} to transfer resources to LICs (global average)]{``How do you evaluate each of these channels to transfer resources to reduce poverty in LICs?''\\ Percentage of \textit{Right} or \textit{Best way} (other options: \textit{Wrong} or \textit{Acceptable way}). (Question~\ref{q:transfer_how}).
+    }\label{fig:transfer_how}
+    \makebox[\textwidth][c]{\includegraphics[width=\textwidth]{../figures/country_comparison/transfer_how_positive.pdf}} 
+\end{figure}
+
+\subsection{Custom Global Income Redistribution}\label{subsec:custom_redistr}
+
+The last task of the questionnaire allowed respondents to manipulate the shape of the global income distribution.\footnote{Appendix \ref{subsec:country_features} details how I obtained the world distribution of PPP incomes. } The question text included the following instructions: 
+\begin{quote}``Below you will find a graph of the world distribution of after-tax income and three sliders that vary it. The current distribution is in red, and your custom one is in green. The first two sliders control the proportion of winners and the proportion of losers, among all humans. The third slider controls the degree of redistribution from the richest to the poorest. 
+If you do not want new policies to reduce global inequality, you can set the third slider to zero.''\end{quote} 
+The interactive question is available at \href{http://preferences-pol.fr/custom_global_redistr.html}{bit.ly/custom\_global\_redistr},
+an explainer video at \href{https://youtu.be/gSfsQwczT7w}{youtu.be/gSfsQwczT7w},
+and the algorithm translating slider positions into a redistribution is described in Appendix \ref{app:algo}. 
+Figure \ref{fig:custom_redistr_question} displays what respondents see below the instructions, including the interactive graph and a table summarizing how their custom redistribution would affect five example income levels (including their own, asked right before). To mitigate potential anchoring at the sliders' initial positions,%
+\footnote{To test for anchoring, I regress responses on the sliders' initial positions.
+I define the anchoring effect as the effect size relative to the difference between the initial positions of the two variants. It is always significant, at 36\% for the share of winners, 57\% for the share of losers, and 42\% for the degree of redistribution. While anchoring plays a role, the responses converge to a middle point between the two anchors, indicating that the anchors themselves may have been defined by the researcher (myself) drifting away from a shared preference in opposite directions.
+} 
+sliders are initialized in one of two random positions:
+either
+60\% of winners, 20\% of losers, and a degree of redistribution of 2 out of 10 (as in Figure \ref{fig:custom_redistr_question}); or
+40\%, 10\%, and 7/10, respectively. 
+Given the complexity of the task and its inconvenience on mobile devices, respondents are given the explicit option to skip it. 
+
+\begin{figure}[h!]
+   \caption[Custom redistribution task screenshot]{Custom global redistribution: screenshot of the bottom of the page. (Question~\ref{q:custom_redistr}).
+    }\label{fig:custom_redistr_question}
+    \makebox[\textwidth][c]{\includegraphics[height=.85\textheight]{../figures/questionnaire/survey_custom_redistr_bottom.png}}
+\end{figure}
+
+Overall, 56\% are satisfied with their custom redistribution and 43\% skip it. 
+Although the non-response rate may seem high, it is relatively evenly spread across the population. Indeed, the share of satisfied respondents is 52\% for non-voters, 54\% for center-right or right-wing voters, 57\% for far-right voters, and 61\% for left-wing voters; while it ranges from 49\% for people without a
+high-school diploma to 57\% for those with a post-secondary diploma.
+The limited heterogeneity in response rates across crucial sociodemographic groups suggests that the task enabled motivated respondents to make an informed choice regarding their preferred redistribution with little sacrifice in terms of sample representativeness.
+
+
+Figure \ref{fig:custom_redistr_median} shows the median preferred redistribution among satisfied respondents, i.e., the curve obtained by setting the sliders at their median preferred values: 49\% of winners, 18\% of losers, and a degree of redistribution of 5/10, resulting in a transfer of 5.4\% of world income from rich to poor and in a minimum income of \$287 per month. 
+Notably, 48\% choose to lose from their custom redistribution while only 9\% choose to win; the median satisfied respondent selects parameters such that they neither win nor lose. Besides, 10\% of satisfied respondents opt for the status quo, preserving the current income distribution. 
+Finally, Figure \ref{fig:custom_redistr_mean} presents the average preferred redistribution among satisfied respondents, obtained by pointwise averaging custom curves. 
+The average preferred redistribution transfers 5.4\% of world income from the top 27\% to the bottom 73\% and entails a minimum income of \$247 per month.  
+As shown in Figure \ref{fig:tax_radical_redistr}, at the top of the distribution, the average preferred redistribution can be achieved with a 7\% marginal income tax rate above \$25,000 and a 16\% rate above \$40,000 per year (at Purchasing Power Parity). 
+
+The average (resp. median) preferred redistribution would reduce the world Gini index from .67 to .59 (resp. .58), the D9/D1 ratio from 42 to 11 (resp. 10), the top~10\% share from 52\% to 47\%, and increase the bottom~50\% share from 8\% to 13\%.
+
+Figures~\ref{fig:custom_redistr_satisfied_mean}-\ref{fig:custom_redistr_satisfied_median} reveal limited heterogeneity in custom redistributions across countries. However, Figures~\ref{fig:custom_redistr_winners_agg}-\ref{fig:custom_redistr_transfer_ceiling} show greater variation at the individual level, though the bulk of respondents favor a custom redistribution implying transfers of 4\% to 5\% of world income and a minimum income of \$150 to \$350 per month. 
+
+\cite{fabre_french_2022} applied the same method to uncover French preferences regarding national income redistribution and tested support for the median and average
+preferred redistributions on a separate sample. Excluding the 22\% to 24\% of people not responding, 51\% of respondents accepted the average redistribution and 67\% the median one.%
+\footnote{\cite{fabre_french_2022} also tested a redistribution obtained from median parameters and a 5\% lower aggregate income to account for adverse behavioral responses. This was accepted by 62\% of French respondents.} 
+In the context of a global redistribution, it would be interesting to test whether these results would replicate and whether a majority would accept the average or median redistribution described above.
