@@ -6,7 +6,7 @@
 \usepackage{mathpazo}
 \usepackage[margin=1in]{geometry}
 \usepackage[round,sort&compress]{natbib}
-\usepackage{url}
+\usepackage{xurl}
 \usepackage{xcolor}
 \usepackage{xr}
 \usepackage[hyperfootnotes=false]{hyperref}
@@ -22,7 +22,7 @@
 \usepackage{bm}
 \usepackage{indentfirst}
 \usepackage{tocbibind}
-\setcitestyle{aysep={}} 
+\settocbibname{References} 
 \usepackage[leqno]{amsmath}
 \usepackage{tcolorbox}
 \usepackage{amssymb}
@@ -73,10 +73,11 @@
 
 \title{Public Acceptance of 
 International Redistribution\\
-in High-Income Countries%
-\thanks{I received funding from the Agence Nationale de la Recherche for this research (ANR-24-CE03-7110). I am grateful to Alina Timoshkina and Gerhard Toews for helping me launch the survey in Russia. I thank researchers who kindly gave me access to their data: Félix Bajard for wealth distribution and Amory Gethin for income distribution. I am grateful to Armon Rezai and Wien Universität for helping me use Qualtrics. I thank Romain Espinosa for his attentive reading and useful feedback. I am grateful to the translators and the numerous people who graciously tested the survey, proofread the translations, and gave feedback, including Gianluca Drappo, Valeria Glebova, Anne Guillemot, Marya Kayyal, Lu Li, Lilian Leupold, Guadalupe Manzo, Rintaro Matsuda. I am grateful to Erwan Akrour, Marius Le Hénaff, and Raquel Oliveira for research assistance on the quotas and the pools of policies. I thank seminar, workshop or conference participants for useful feedback, at: the University of Brasília, Unicamp, the University of São Paulo, WZB Berlin, Paris-Saclay, the World Inequality Lab, MSE-Sorbonne, SKEMA, In-sted, the Bundesbank, FSR Climate Conference, the New Economic School, CIRED, Fürth. I serve as unpaid treasurer of the non-profit Global Redistribution Advocates, which had no role in the design, conduct, analysis, or reporting of this study.}
-}
-\author{Adrien Fabre\\ \small CNRS; CIRED\\ \small \href{mailto:adrien.fabre@cnrs.fr}{adrien.fabre@cnrs.fr}}
+in High-Income Countries}
+\author{Adrien Fabre$^{\text{a,}}$\thanks{Corresponding author. Email address: \href{mailto:adrien.fabre@cnrs.fr}{adrien.fabre@cnrs.fr}.}\\[4pt]
+\small $^{\text{a}}$ Centre National de la Recherche Scientifique (CNRS),\\
+\small Centre International de Recherche sur l'Environnement et le Développement (CIRED),\\
+\small 45 bis avenue de la Belle Gabrielle, 94130 Nogent-sur-Marne, France}
 
 \date{\small \today}
 
@@ -168,7 +169,7 @@ The survey was fielded online in 2025 by the survey companies \textit{Yandex} (f
 In Russia, I could not administer the same questionnaire as in the other countries.\footnote{To the best of my knowledge, \cite{toews_learning_2025} were the first to manage surveying the Russian public on climate attitudes.} I had to curtail it for two reasons. First, \textit{Qualtrics} could not be used, which ruled out certain question formats (such as constant sum scales) and embedded JavaScript (used for the interactive question). Second, some questions had to be cut or reworded due to preventive censorship by the survey company. In the other countries, the questionnaires are almost identical, although the figures in the questions are adapted to the country-specific context (e.g., respondents are informed about the cost of the Global Climate Scheme to the average person in their country).\footnote{Appendix \ref{subsec:country_features} lists the unique features of the questionnaire in each country.}
 
 \begin{figure}[h!]
-    \caption[Country coverage]{Country coverage of the survey.
+    \caption[Country coverage]{Country coverage of the survey. Map lines delineate study areas and do not necessarily depict accepted national boundaries.
     }\label{fig:country_coverage}
     \makebox[\textwidth][c]{\includegraphics[width=\textwidth]{../figures/maps_participation/country_coverage_curtailed.png}} 
 \end{figure}
@@ -223,7 +224,7 @@ The survey concludes with a comprehension question, synthetic questions (e.g., r
 
 
 \paragraph{Pre-registered Hypotheses and Data Availability.}
-The project was approved by the CIRED institutional review board (IRB-CIRED-2025-2) and pre-registered before data collection in the Open Science Framework registry (\href{https://osf.io/7mzn4}{osf.io/7mzn4}).\footnote{The randomized experiments were also registered, after data collection, in the AEA RCT Registry (\href{https://www.socialscienceregistry.org/trials/17248}{AEARCTR-0017248}).}
+The project was pre-registered before data collection in the Open Science Framework registry (\href{https://osf.io/7mzn4}{osf.io/7mzn4}) and approved by the CIRED institutional review board (IRB-CIRED-2025-2).\footnote{The randomized experiments were also registered, after data collection, in the AEA RCT Registry (\href{https://www.socialscienceregistry.org/trials/17248}{AEARCTR-0017248}).}
 The study did not deviate from the registration; the questionnaires and hypothesis tests used are those specified \textit{ex ante}. All data, code, and figures from the paper are available at \href{https://github.com/bixiou/robustness_global_redistr}{github.com/\allowbreak bixiou/\allowbreak robustness\_\allowbreak global\_\allowbreak redistr}.
 
 
@@ -369,7 +370,7 @@ Support is strongly correlated with the perception of support: 51\% of responden
 \paragraph{International Climate Scheme.}
 To test how country coverage influences the acceptance of the International Climate Scheme (ICS), respondents are randomly assigned to one of four variants. They can visualize the country coverage on a map (see examples in Figure \ref{fig:ics_maps}), where their own country is striped to denote its potential participation. Respondents are also informed of the number of countries that would participate in the assigned scenario, the list of these countries or world regions, and their share of world emissions. 
 \begin{figure}[h!]
-\caption[Example maps of the International Climate Scheme]{Example maps of the International Climate Scheme question. (Question~\ref{q:ics_support}).} \label{fig:ics_maps}
+\caption[Example maps of the International Climate Scheme]{Example maps of the International Climate Scheme question. Map lines delineate study areas and do not necessarily depict accepted national boundaries. (Question~\ref{q:ics_support}).} \label{fig:ics_maps}
 \begin{subfigure}{.49\textwidth}
   \caption[]{\textit{Low} variant for the U.S.}
   \includegraphics[height=.49\textwidth]{../figures/maps_participation/GCS_low_EN.png}
@@ -717,27 +718,32 @@ the expansion of lending by Multilateral Development Banks, and their recapitali
 Since public attitudes do not appear to be a limiting factor, further research is needed to understand policymakers' motivations and the obstacles they face in cooperating on sustainable development reforms. 
 
 
-\renewcommand{\url}[1]{\href{#1}{Link}}
 
-\section*{Declarations}
+
 \singlespacing
-\noindent\textbf{Declaration of competing interest.} The author serves as unpaid treasurer of the non-profit Global Redistribution Advocates, which had no role in the design, conduct, analysis, or reporting of this study. The author has no other interest to declare.
+\section*{Ethics statement}
+The study was approved by the CIRED institutional review board on April 22, 2025 (approval number IRB-CIRED-2025-2). All respondents were adults, participated voluntarily, and gave their informed consent electronically before starting the survey.
 
-\medskip
-\noindent\textbf{Funding.} This work was supported by the Agence Nationale de la Recherche (ANR-24-CE03-7110).
+\section*{Funding}
+This work was supported by the Agence Nationale de la Recherche, France [grant number ANR-24-CE03-7110].
+% TODO (required by the guide for authors): uncomment if correct.
+% The funding source had no involvement in the study design; in the collection, analysis, and interpretation of data; in the writing of the article; or in the decision to submit it for publication.
 
-\medskip
-\noindent\textbf{Ethics.} The study was approved by the CIRED institutional review board (IRB-CIRED-2025-2). All respondents gave informed consent.
+\section*{Declaration of competing interests}
+The author serves as unpaid treasurer of the non-profit Global Redistribution Advocates, which had no role in the design, conduct, analysis, or reporting of this study. The author has no other interest to declare.
 
-\medskip
-\noindent\textbf{Data availability.} Data and code are available at \href{https://github.com/bixiou/robustness_global_redistr}{github.com/\allowbreak bixiou/\allowbreak robustness\_\allowbreak global\_\allowbreak redistr}.
+\section*{Data availability}
+Data and code are available at \href{https://github.com/bixiou/robustness_global_redistr}{github.com/\allowbreak bixiou/\allowbreak robustness\_\allowbreak global\_\allowbreak redistr}.
+% TODO before submission: deposit data and code in a repository providing a DOI (e.g., OSF or Zenodo), cite the DOI here.
 
-\medskip
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 % TODO before submission: check that this statement lists every AI tool used for the manuscript.
-\noindent\textbf{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process.} During the preparation of this work the author used Claude (Anthropic) in order to proofread the manuscript, check its internal consistency, and improve its language. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. The use of ChatGPT-4.1 to classify open-ended answers is part of the research design and is described in Section~\ref{subsec:considerations}.
+During the preparation of this work the author used Claude (Anthropic) in order to proofread the manuscript, check its internal consistency, and improve its language. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. The use of ChatGPT-4.1 to classify open-ended answers is part of the research design and is described in Section~\ref{subsec:considerations}.
 
-\clearpage
-\bibliographystyle{aea}
+\section*{Acknowledgements}
+I am grateful to Alina Timoshkina and Gerhard Toews for helping me launch the survey in Russia. I thank researchers who kindly gave me access to their data: Félix Bajard for wealth distribution and Amory Gethin for income distribution. I am grateful to Armon Rezai and Wien Universität for helping me use Qualtrics. I thank Romain Espinosa for his attentive reading and useful feedback. I am grateful to the translators and the numerous people who graciously tested the survey, proofread the translations, and gave feedback, including Gianluca Drappo, Valeria Glebova, Anne Guillemot, Marya Kayyal, Lu Li, Lilian Leupold, Guadalupe Manzo, Rintaro Matsuda. I am grateful to Erwan Akrour, Marius Le Hénaff, and Raquel Oliveira for research assistance on the quotas and the pools of policies. I thank seminar, workshop or conference participants for useful feedback, at: the University of Brasília, Unicamp, the University of São Paulo, WZB Berlin, Paris-Saclay, the World Inequality Lab, MSE-Sorbonne, SKEMA, In-sted, the Bundesbank, FSR Climate Conference, the New Economic School, CIRED, Fürth.
+
+\bibliographystyle{elsarticle-harv-doi}
 \bibliography{global_tax_attitudes}
 
 

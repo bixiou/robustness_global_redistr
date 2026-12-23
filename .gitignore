@@ -20,3 +20,4 @@ figures/split_few_average.pdf
 *.bib
 data_ext/pums_cache/
 .positai
+papers/submission_*/
