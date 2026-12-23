@@ -569,7 +569,7 @@ barres(data = split_few_dem, file = "../figures/country_comparison/split_few_dem
 simplify_split <- function(x, variant = "a") {
   # x: allocation of 100 among the 5 split_few categories. Returns the simplified allocation (sums to 100).
   # Rule: the top category gets 40%, the second 30%, and the remaining 30% are split equally among the other categories with > 0%.
-  # A single category with > 0% keeps 100%; two categories with > 0% give 50-50 (both variants).
+  # A single category with > 0% keeps 100%; two categories with > 0% give 60-40, or 50-50 if equal (both variants).
   # Ties at the top: variant "a" draws the top at random; variant "b" gives fixed shares:
   #   2 tops: 35-35-10-10-10 / 40-40-10-10 / 40-40-20 (3/2/1 other categories with > 0%);
   #   3 tops: 30-30-30-5-5 / 30-30-30-10 / 35-35-30 (2/1/0 others > 0%; the one at 30 drawn at random); 4 tops: 25% each; 5 tops: 20% each.
@@ -580,7 +580,7 @@ simplify_split <- function(x, variant = "a") {
   out <- rep(0, length(x))
   pos <- which(x > 0)
   if (length(pos) == 1) { out[pos] <- 100; return(out) }
-  if (length(pos) == 2) { out[pos] <- 50; return(out) } # e.g. 50-50, 60-40, 80-20
+  if (length(pos) == 2) { out[pos] <- if (x[pos[1]] == x[pos[2]]) 50 else ifelse(x[pos] == max(x), 60, 40); return(out) } # 50-50 stays 50-50; e.g. 80-20 gives 60-40
   tops <- which(x == max(x))
   k <- length(tops)
   if (variant == "b" && k >= 2) {
